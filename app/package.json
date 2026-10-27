@@ -1,0 +1,43 @@
+{
+  "name": "fengwuzhi-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "风物志——景区随行解读 微信小程序",
+  "scripts": {
+    "build:weapp": "taro build --type weapp",
+    "build:h5": "taro build --type h5",
+    "build:server": "esbuild api/boot.ts --platform=node --bundle --format=esm --outdir=dist --banner:js=\"import { createRequire } from 'module';const require = createRequire(import.meta.url);\"",
+    "build": "node scripts/build-all.mjs",
+    "start": "NODE_ENV=production node dist/boot.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@tarojs/components": "4.3.1",
+    "@tarojs/helper": "4.3.1",
+    "@tarojs/plugin-framework-react": "4.3.1",
+    "@tarojs/plugin-platform-h5": "4.3.1",
+    "@tarojs/plugin-platform-weapp": "4.3.1",
+    "@tarojs/react": "^4.3.1",
+    "@tarojs/runtime": "4.3.1",
+    "@tarojs/shared": "4.3.1",
+    "@tarojs/taro": "4.3.1",
+    "hono": "^4.6.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.7",
+    "@babel/preset-react": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.7",
+    "@tarojs/cli": "4.3.1",
+    "@tarojs/webpack5-runner": "4.3.1",
+    "@types/node": "^26.6.5",
+    "@types/react": "^18.3.12",
+    "babel-preset-taro": "4.3.1",
+    "core-js": "^3.51.0",
+    "esbuild": "^0.24.0",
+    "postcss": "^8.4.47",
+    "typescript": "^5.6.3",
+    "webpack": "5.91.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "es2017",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "allowJs": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "resolveJsonModule": true,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "strict": false,
+    "skipLibCheck": true,
+    "types": ["@tarojs/taro", "@tarojs/components/types", "node"],
+    "lib": ["esnext", "dom"],
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["./src", "./config", "./types"],
+  "exclude": ["node_modules", "dist"]
+}

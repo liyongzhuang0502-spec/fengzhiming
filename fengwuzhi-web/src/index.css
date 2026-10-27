@@ -1,0 +1,33 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Fengwu Serif';
+  src: url('/fonts/noto-serif-sc.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--color-bg); color: var(--color-text); scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100dvh; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+body, button, input, textarea { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: 'Fengwu Serif', 'Noto Serif CJK SC', 'Songti SC', SimSun, serif; font-weight: 600; }
+::selection { background: var(--color-primary-soft); color: var(--color-primary-hover); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

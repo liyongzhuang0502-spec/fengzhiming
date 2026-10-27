@@ -1,0 +1,50 @@
+:root {
+  /* primitive */
+  --red-600: #B5322C;
+  --paper-100: #F5EFE3;
+  --paper-50: #FFFCF5;
+  --green-700: #285B4B;
+  --gold-700: #8B650F;
+  --ink-900: #292721;
+  --ink-700: #504B42;
+  --ink-500: #756D60;
+  --paper-200: #E9DFCE;
+  --paper-300: #D8CBB6;
+  --red-100: #F2DDD5;
+  --red-800: #842720;
+  --green-100: #DCE6DC;
+  --green-900: #183D33;
+  --gold-100: #EEE3C8;
+  --shadow-color: rgb(57 43 25 / 14%);
+  --scrim-dark: rgb(25 25 19 / 76%);
+  --scrim-clear: rgb(25 25 19 / 0%);
+  --overlay: rgb(30 27 21 / 55%);
+  --focus: #8B650F;
+  --error: #9F2E27;
+
+  /* semantic */
+  --color-bg: var(--paper-100);
+  --color-surface: var(--paper-50);
+  --color-surface-muted: var(--paper-200);
+  --color-text: var(--ink-900);
+  --color-text-soft: var(--ink-500);
+  --color-primary: var(--red-600);
+  --color-primary-hover: var(--red-800);
+  --color-secondary: var(--green-700);
+  --color-accent: var(--gold-700);
+  --color-border: var(--paper-300);
+  --color-on-dark: var(--paper-50);
+  --color-success-soft: var(--green-100);
+  --color-primary-soft: var(--red-100);
+  --color-accent-soft: var(--gold-100);
+  --color-shadow: var(--shadow-color);
+  --color-overlay: var(--overlay);
+  --color-error: var(--error);
+
+  /* component */
+  --button-bg: var(--color-primary);
+  --button-text: var(--color-on-dark);
+  --card-bg: var(--color-surface);
+  --field-border: var(--color-border);
+  --map-route: var(--color-secondary);
+}

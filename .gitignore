@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+.gradle/
+.swc/
+
+# 本机环境
+.env
+.env.*
+!.env.example
+local.properties
+*.log
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 签名与密钥
+*.jks
+*.keystore
+*.p12
+*.pem

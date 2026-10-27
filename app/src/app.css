@@ -1,0 +1,268 @@
+/* 风物志 · 复古港风设计基调：米纸、复古红、墨绿、鎏金 */
+:root, page {
+  --paper: #f2ecdf;
+  --paper-deep: #e9e0cd;
+  --surface: #faf6ec;
+  --ink: #2b2620;
+  --ink-soft: #6f6557;
+  --line: #d9cfba;
+  --red: #8f3028;
+  --red-deep: #73251f;
+  --green: #2f5241;
+  --gold: #b98a2f;
+}
+
+page {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28px;
+  line-height: 1.65;
+}
+
+/* H5 预览端根节点不是 page，需要同等兜底 */
+body, .taro_router, #app {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28px;
+  line-height: 1.65;
+}
+
+.page { min-height: 100vh; padding: 24px 30px 170px; box-sizing: border-box; }
+.state-page { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 220px; }
+.state-title { font-size: 36px; font-weight: 700; margin-bottom: 14px; }
+.state-sub { font-size: 26px; color: var(--ink-soft); max-width: 560px; }
+
+/* 品牌区 */
+.brand-block { display: flex; align-items: center; gap: 24px; padding: 30px 4px 26px; }
+.brand-seal {
+  width: 96px; height: 96px; border-radius: 18px; flex-shrink: 0;
+  background: var(--red); color: #f7f1e3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px; font-weight: 700;
+  box-shadow: 0 8px 20px rgba(143, 48, 40, 0.28);
+}
+.brand-copy { display: flex; flex-direction: column; flex: 1; }
+.brand-en { font-size: 20px; letter-spacing: 4px; color: var(--ink-soft); }
+.brand-name { font-size: 52px; font-weight: 700; letter-spacing: 6px; line-height: 1.2; }
+.brand-slogan { font-size: 24px; color: var(--ink-soft); }
+.brand-nearby { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 50%; background: var(--green); color: #f7f1e3; flex-shrink: 0; }
+.brand-nearby-icon { font-size: 34px; line-height: 1.2; }
+.brand-nearby-text { font-size: 20px; }
+
+/* 搜索 */
+.search-bar { display: flex; align-items: stretch; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; }
+.search-input { flex: 1; padding: 24px 26px; font-size: 28px; color: var(--ink); }
+.search-placeholder { color: var(--ink-soft); font-size: 26px; }
+.search-button { background: var(--red); color: #f7f1e3; padding: 0 42px; display: flex; align-items: center; font-size: 28px; font-weight: 600; }
+.search-button.disabled { opacity: 0.6; }
+
+.results { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.results-message { display: flex; align-items: center; justify-content: space-between; padding: 20px 26px; font-size: 25px; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+.results-link { color: var(--red); font-weight: 600; margin-left: 16px; }
+.poi-row { display: flex; align-items: center; padding: 24px 26px; border-bottom: 1px solid var(--line); }
+.poi-row:last-child { border-bottom: none; }
+.poi-copy { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.poi-name { font-size: 30px; font-weight: 600; }
+.poi-address { font-size: 23px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.poi-cta { color: var(--red); font-size: 25px; flex-shrink: 0; margin-left: 18px; }
+
+/* 通用标题 */
+.section-kicker { display: flex; justify-content: space-between; margin: 44px 4px 18px; font-size: 23px; letter-spacing: 3px; color: var(--ink-soft); }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; margin: 44px 4px 20px; }
+.section-title-text { font-size: 34px; font-weight: 700; }
+.section-title-aside { font-size: 23px; color: var(--ink-soft); }
+
+/* 主推卡片 */
+.featured-card { position: relative; height: 420px; border-radius: 24px; overflow: hidden; background: var(--green); }
+.featured-image { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.featured-shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(20, 30, 25, 0) 30%, rgba(20, 30, 25, 0.72) 100%); }
+.featured-copy { position: absolute; left: 30px; right: 30px; bottom: 28px; display: flex; flex-direction: column; }
+.featured-pill { align-self: flex-start; background: rgba(247, 241, 227, 0.92); color: var(--red); font-size: 21px; padding: 4px 18px; border-radius: 30px; margin-bottom: 12px; }
+.featured-name { color: #f7f1e3; font-size: 52px; font-weight: 700; letter-spacing: 4px; }
+.featured-summary { color: rgba(247, 241, 227, 0.9); font-size: 24px; margin-top: 8px; }
+
+/* 景区横滑 */
+.spot-rail { white-space: nowrap; }
+.spot-card { display: inline-block; width: 320px; margin-right: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; vertical-align: top; }
+.spot-card-image { width: 100%; height: 200px; }
+.spot-card-fallback { background: var(--green); display: flex; align-items: center; justify-content: center; color: rgba(247, 241, 227, 0.85); font-size: 72px; font-weight: 700; }
+.spot-card-copy { padding: 18px 22px 22px; display: flex; flex-direction: column; }
+.spot-card-meta { font-size: 21px; color: var(--ink-soft); }
+.spot-card-name { font-size: 32px; font-weight: 700; margin: 4px 0; }
+.spot-card-stops { font-size: 22px; color: var(--red); }
+
+/* 设置入口 */
+.settings-link { display: flex; align-items: center; margin-top: 40px; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.settings-link-copy { flex: 1; display: flex; flex-direction: column; }
+.settings-link-title { font-size: 30px; font-weight: 600; }
+.settings-link-sub { font-size: 23px; color: var(--ink-soft); }
+.settings-link-cta { color: var(--red); font-size: 25px; }
+
+.home-footer { margin: 60px 0 10px; text-align: center; display: flex; flex-direction: column; gap: 8px; color: var(--ink-soft); font-size: 24px; }
+.home-footer-mark { letter-spacing: 6px; font-size: 21px; }
+
+/* 主按钮 */
+.primary-button { margin-top: 30px; background: var(--red); color: #f7f1e3; border-radius: 16px; padding: 26px 0; text-align: center; font-size: 30px; font-weight: 600; letter-spacing: 2px; }
+.primary-button.plain { background: var(--green); }
+/* ===== 景区详情 ===== */
+.hero { position: relative; height: 460px; border-radius: 24px; overflow: hidden; background: var(--green); }
+.hero-image { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.hero-fallback { display: flex; align-items: center; justify-content: center; color: rgba(247, 241, 227, 0.85); font-size: 110px; font-weight: 700; }
+.hero-shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(20, 30, 25, 0.05) 30%, rgba(20, 30, 25, 0.75) 100%); }
+.hero-copy { position: absolute; left: 30px; right: 30px; bottom: 30px; display: flex; flex-direction: column; }
+.hero-meta { color: rgba(247, 241, 227, 0.85); font-size: 23px; letter-spacing: 2px; }
+.hero-name { color: #f7f1e3; font-size: 56px; font-weight: 700; letter-spacing: 4px; line-height: 1.25; }
+.hero-summary { color: rgba(247, 241, 227, 0.92); font-size: 24px; margin-top: 8px; }
+.hero-badge { position: absolute; top: 22px; right: 22px; background: rgba(247, 241, 227, 0.94); color: var(--red); font-size: 22px; font-weight: 600; padding: 8px 20px; border-radius: 30px; }
+
+.pill-group { display: flex; gap: 16px; margin-top: 24px; }
+.pill { background: var(--paper-deep); color: var(--ink-soft); font-size: 23px; padding: 8px 22px; border-radius: 30px; }
+
+.reading-block { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; margin-bottom: 20px; }
+.reading-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.reading-numeral { color: var(--red); font-size: 30px; font-weight: 700; }
+.reading-label { font-size: 30px; font-weight: 700; }
+.reading-text { font-size: 26px; color: #4a4238; line-height: 1.8; }
+
+.route-options { white-space: nowrap; }
+.route-option { display: inline-flex; flex-direction: column; width: 400px; margin-right: 20px; padding: 24px 26px; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; vertical-align: top; box-sizing: border-box; }
+.route-option.active { border-color: var(--red); background: #f8efe4; }
+.route-option-index { font-size: 21px; letter-spacing: 2px; color: var(--ink-soft); }
+.route-option-name { font-size: 32px; font-weight: 700; margin: 6px 0; }
+.route-option-desc { font-size: 23px; color: var(--ink-soft); white-space: normal; line-height: 1.6; }
+.route-option-stops { margin-top: 10px; font-size: 23px; color: var(--red); font-weight: 600; }
+
+.route-rationale { margin-top: 20px; padding: 22px 26px; background: #f0e9d8; border-left: 6px solid var(--gold); border-radius: 12px; display: flex; flex-direction: column; gap: 6px; }
+.route-rationale-title { font-size: 25px; font-weight: 600; }
+.route-rationale-sub { font-size: 23px; color: var(--ink-soft); }
+
+/* 地图 */
+.routemap { position: relative; margin-top: 24px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+.routemap-caption { position: absolute; left: 16px; bottom: 16px; background: rgba(43, 38, 32, 0.82); color: #f7f1e3; font-size: 21px; padding: 8px 18px; border-radius: 24px; }
+.routemap-h5 { background: var(--surface); padding: 24px; }
+.routemap-h5 .routemap-caption { position: static; display: inline-block; margin-top: 16px; }
+.routemap-h5-note { font-size: 23px; color: var(--ink-soft); margin-bottom: 16px; }
+.routemap-h5-list { display: flex; flex-direction: column; gap: 10px; }
+.routemap-h5-stop { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.routemap-h5-stop.active { border-color: var(--red); }
+.routemap-h5-index { width: 40px; height: 40px; border-radius: 50%; background: var(--ink-soft); color: #f7f1e3; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.routemap-h5-stop.active .routemap-h5-index { background: var(--red); }
+.routemap-h5-stop.done .routemap-h5-index { background: var(--green); }
+.routemap-h5-name { font-size: 26px; }
+
+/* 站点列表 */
+.stop-list { margin-top: 30px; }
+.stop-item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 16px; overflow: hidden; }
+.stop-head { display: flex; align-items: center; padding: 22px 24px; gap: 20px; }
+.stop-index { font-size: 30px; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+.stop-copy { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.stop-name { font-size: 30px; font-weight: 600; }
+.stop-subtitle { font-size: 22px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stop-stay { font-size: 22px; color: var(--ink-soft); flex-shrink: 0; }
+.stop-expand { padding: 0 24px 24px; border-top: 1px dashed var(--line); }
+.stop-story { font-size: 26px; color: #4a4238; line-height: 1.8; padding-top: 18px; }
+.stop-look { margin-top: 16px; background: #eef0e7; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.stop-look-title { font-size: 23px; font-weight: 700; color: var(--green); }
+.stop-look-text { font-size: 24px; color: #40544a; }
+
+/* 看点与建议 */
+.notes-grid { margin-top: 10px; }
+.notes-column { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 8px 26px 26px; margin-bottom: 22px; }
+.notes-column.green { background: #edf1e8; border-color: #cfd8c6; }
+.note-row { display: flex; gap: 18px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.note-row:last-child { border-bottom: none; }
+.note-index { color: var(--gold); font-weight: 700; font-size: 26px; flex-shrink: 0; }
+.note-check { color: var(--green); font-weight: 700; font-size: 26px; flex-shrink: 0; }
+.note-text { font-size: 25px; color: #4a4238; line-height: 1.7; }
+
+/* 到达 */
+.arrival { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+.arrival-address { font-size: 28px; font-weight: 600; }
+.arrival-note { display: block; font-size: 22px; color: var(--ink-soft); margin-top: 8px; }
+.arrival-meta { display: flex; gap: 18px; margin-top: 18px; }
+.arrival-meta-item { background: var(--paper-deep); font-size: 23px; color: var(--ink-soft); padding: 8px 20px; border-radius: 24px; }
+
+/* 底部停靠 */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  display: flex; align-items: center; gap: 22px;
+  padding: 20px 30px calc(20px + env(safe-area-inset-bottom));
+  background: rgba(250, 246, 236, 0.97);
+  border-top: 1px solid var(--line);
+}
+.dock-copy { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.dock-sub { font-size: 21px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-title { font-size: 28px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-button { background: var(--red); color: #f7f1e3; font-size: 28px; font-weight: 600; padding: 20px 44px; border-radius: 40px; flex-shrink: 0; }
+.dock-button.pause { background: var(--ink-soft); }
+
+/* ===== 随行页 ===== */
+.walk-route-picker { display: flex; flex-direction: column; gap: 12px; }
+.walk-route-label { font-size: 22px; letter-spacing: 3px; color: var(--ink-soft); }
+.walk-route-options { display: flex; gap: 14px; flex-wrap: wrap; }
+.walk-route-chip { background: var(--surface); border: 2px solid var(--line); font-size: 24px; padding: 12px 24px; border-radius: 30px; }
+.walk-route-chip.active { border-color: var(--red); color: var(--red); font-weight: 600; }
+
+.walk-status { display: flex; align-items: center; margin-top: 26px; padding: 24px 26px; background: var(--green); border-radius: 18px; color: #f7f1e3; }
+.walk-status-copy { flex: 1; display: flex; flex-direction: column; }
+.walk-status-label { font-size: 22px; opacity: 0.85; }
+.walk-status-name { font-size: 38px; font-weight: 700; margin: 4px 0; }
+.walk-status-sub { font-size: 23px; opacity: 0.9; }
+.walk-locate { width: 72px; height: 72px; border-radius: 50%; background: rgba(247, 241, 227, 0.18); display: flex; align-items: center; justify-content: center; font-size: 34px; flex-shrink: 0; }
+
+.story-card { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+.story-head { display: flex; align-items: center; justify-content: space-between; }
+.story-index { font-size: 22px; letter-spacing: 2px; color: var(--ink-soft); }
+.story-stamp { border: 2px solid var(--green); color: var(--green); font-size: 21px; font-weight: 700; padding: 2px 14px; border-radius: 8px; transform: rotate(6deg); }
+.story-name { font-size: 42px; font-weight: 700; margin-top: 8px; }
+.story-subtitle { display: block; font-size: 23px; color: var(--ink-soft); margin: 4px 0 16px; }
+.story-text { font-size: 27px; color: #443c32; line-height: 1.85; }
+.story-look { margin-top: 20px; background: #eef0e7; border-radius: 14px; padding: 20px 22px; }
+.story-look-title { display: block; font-size: 24px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+.story-look-text { font-size: 25px; color: #40544a; line-height: 1.7; }
+.story-actions { display: flex; gap: 18px; margin-top: 24px; }
+.story-button { flex: 1; text-align: center; padding: 22px 0; border-radius: 14px; font-size: 28px; font-weight: 600; background: var(--paper-deep); color: var(--ink); }
+.story-button.arrival { background: var(--red); color: #f7f1e3; }
+.story-button.arrival.done { background: var(--green); }
+.story-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+.story-stay { font-size: 23px; color: var(--ink-soft); }
+.story-nav { display: flex; gap: 26px; }
+.story-nav-item { font-size: 25px; color: var(--red); font-weight: 600; }
+.story-nav-item.disabled { color: var(--line); }
+
+.walk-progress { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; }
+.walk-progress-head { display: flex; align-items: baseline; justify-content: space-between; }
+.walk-progress-title { font-size: 28px; font-weight: 700; }
+.walk-progress-value { font-size: 23px; color: var(--ink-soft); }
+.walk-segments { display: flex; gap: 8px; margin-top: 16px; }
+.walk-segment { flex: 1; height: 10px; border-radius: 6px; background: var(--paper-deep); }
+.walk-segment.done { background: var(--green); }
+.walk-reset { display: block; text-align: center; margin-top: 18px; font-size: 23px; color: var(--ink-soft); text-decoration: underline; }
+
+.journey-complete { margin-top: 28px; background: var(--green); border-radius: 18px; padding: 30px; text-align: center; }
+.journey-title { display: block; color: #f7f1e3; font-size: 34px; font-weight: 700; }
+.journey-sub { display: block; color: rgba(247, 241, 227, 0.88); font-size: 24px; margin-top: 8px; }
+
+/* ===== 设置页 ===== */
+.settings-intro { display: flex; gap: 22px; align-items: flex-start; padding: 30px 4px 10px; }
+.settings-intro-icon { width: 84px; height: 84px; border-radius: 16px; background: var(--green); color: #f7f1e3; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; flex-shrink: 0; }
+.settings-intro-copy { display: flex; flex-direction: column; }
+.settings-intro-title { font-size: 36px; font-weight: 700; }
+.settings-intro-text { font-size: 24px; color: var(--ink-soft); line-height: 1.7; margin-top: 6px; }
+
+.field { margin-top: 28px; display: flex; flex-direction: column; }
+.field-label { font-size: 28px; font-weight: 600; }
+.field-hint { font-size: 22px; color: var(--ink-soft); margin: 4px 0 12px; }
+.field-input { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 22px 24px; font-size: 28px; }
+
+.settings-message { margin-top: 22px; padding: 18px 24px; background: #eef0e7; color: var(--green); font-size: 25px; border-radius: 12px; }
+.clear-button { margin-top: 18px; text-align: center; padding: 22px 0; border: 2px solid var(--line); border-radius: 14px; font-size: 27px; color: var(--ink-soft); }
+
+.settings-help { margin-top: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+.settings-help-title { font-size: 28px; font-weight: 700; }
+.settings-help-row { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+.settings-help-row:last-child { border-bottom: none; }
+.settings-help-key { width: 150px; flex-shrink: 0; font-size: 25px; font-weight: 600; color: var(--red); }
+.settings-help-value { flex: 1; font-size: 24px; color: #4a4238; line-height: 1.7; }
