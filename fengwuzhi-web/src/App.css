@@ -374,6 +374,26 @@
 }
 
 
+/* 完整可验证版新增：风趣导语、轨迹预测、功能状态、自动选景区失败态 */
+.story-hook { padding: 18px 0 0; color: var(--color-accent); font-family: 'Fengwu Serif', serif; font-size: 17px; line-height: 1.7; }
+.stop-expand .story-hook { padding: 0 0 12px; }
+.prediction-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-left: 3px solid var(--color-primary); }
+.prediction-card strong { font-size: 14px; }
+.prediction-card span { color: var(--color-text-soft); font-size: 12px; }
+.prediction-card small { color: var(--color-text-soft); font-size: 11px; line-height: 1.6; }
+.capability-section { margin-top: 36px; }
+.capability-list { list-style: none; margin: 0; padding: 0; }
+.capability-list li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-border); font-size: 13px; line-height: 1.7; }
+.capability-list strong { color: var(--color-primary); }
+.auto-walk-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0; }
+.auto-walk-list .secondary-button { min-width: 120px; }
+
+/* 移动端可读性修复：过长标题与操作按钮不再溢出 */
+@media (max-width: 380px) {
+  .story-hook { font-size: 16px; }
+  .capability-list li { grid-template-columns: 60px 1fr; }
+}
+
 /* 多路线与全国景区加载 */
 .route-state { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; color: var(--color-secondary); }
 .route-state h1 { font-size: 28px; }

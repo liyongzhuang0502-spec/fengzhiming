@@ -168,7 +168,7 @@ export async function resolveDynamicSpot(id: string): Promise<Spot> {
     address,
     ...center,
     cover: '/images/scenic-placeholder.svg',
-    tel: text(poi.tel) || '—',
+    tel: text(poi.tel) || '未提供',
     sections: [
       `来到${poi.name}，${entrance ? '可以从入口开始一段不赶时间的步行' : '请先从当天开放的入口入园'}。先看沿途风景和道路怎样展开，再决定哪里值得久留。第一次到访，不必急着把所有景点一次走完；顺着清晰的路线，给自己留几次停下来回望的时间，往往比匆忙打卡更能记住这里。`,
       `这一程从${stops[0].name}开始，沿途共 ${stops.length} 处风景。顺序按入口与相邻景点的衔接安排，尽量少走回头路；${routeChoices}。走起来以后，会逐段沿着可通行的步行道路引导，不会把两处风景用直线相连。`,

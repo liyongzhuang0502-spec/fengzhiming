@@ -52,7 +52,7 @@ export default function MapSettings() {
   }
   const clear = () => {
     clearLocalKeys(); setConfig({ ...empty, serviceHost: existing.serviceHost }); setBulk(''); setErrors({}); setConfirmClear(false)
-    setMessage('本机 Key 已清除，地图与搜索已回到平台配置。'); setToast('已清除本机配置')
+    setMessage('本机 Key 已清除，真实底图、搜索与步行规划将不可用，直到重新填写。'); setToast('已清除本机配置')
     setTimeout(() => setToast(''), 2200)
   }
 

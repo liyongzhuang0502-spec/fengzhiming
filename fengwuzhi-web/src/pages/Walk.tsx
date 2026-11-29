@@ -10,6 +10,8 @@ import { useSpot } from '../hooks/useSpot'
 import { useWalkingRoute } from '../hooks/useWalkingRoute'
 import { useGuidanceRoute } from '../hooks/useGuidanceRoute'
 import { bearing, directionLabel, distanceMeters, formatDistance, headingFromOrientation, locate, requestOrientationPermission, wgs84ToGcj02, type Point } from '../lib/geo'
+import { getStopHook } from '../data/spots'
+import { predictNextStop } from '../lib/predict'
 import { getVisited, resetVisited, setVisited } from '../lib/progress'
 import { useNarration } from '../lib/narration'
 
@@ -21,9 +23,14 @@ export function AutoWalk() {
       const point = wgs84ToGcj02(raw)
       const nearest = [...spots].sort((a, b) => distanceMeters(point, a) - distanceMeters(point, b))[0]
       navigate(`/walk/${nearest.id}`, { replace: true })
-    }).catch(() => { setError('暂时无法自动选最近景区，已为你打开故宫。可从上方切换。'); setTimeout(() => navigate(`/walk/${spots[0].id}`, { replace: true }), 900) })
+    }).catch(() => {
+      // No silent fallback: picking 故宫 when location fails would pretend
+      // it is the nearest spot. Stay here and let the user choose.
+      setError('暂时拿不到位置，无法自动选最近的景区。请手动选一个，或检查定位权限后重试。')
+    })
   }, [navigate])
-  return <main className="page-shell auto-walk"><Compass size={38} /><h1>正在找身边的风景</h1><p>{error || '获取位置后，自动选择最近的内置景区。'}</p></main>
+  if (error) return <main className="page-shell auto-walk"><Compass size={38} /><h1>暂时无法自动选景区</h1><p>{error}</p><div className="auto-walk-list">{spots.map((spot) => <Link key={spot.id} className="secondary-button" to={`/walk/${spot.id}`}>{spot.city} · {spot.name}</Link>)}</div><Link className="primary-button" to="/">返回首页</Link></main>
+  return <main className="page-shell auto-walk"><Compass size={38} /><h1>正在找身边的风景</h1><p>获取位置后，自动选择最近的内置景区。</p></main>
 }
 
 export default function Walk() {
@@ -72,6 +79,8 @@ function WalkContent({ spot, routeId, autoStart }: { spot: Spot; routeId: string
   useEffect(() => { mainlineStoryIdRef.current = mainlineStoryId }, [mainlineStoryId])
   const selected = routeStops.find((stop) => stop.id === selectedId) || firstUnvisited
   const next = routeStops.find((stop) => !visited.includes(stop.id))
+  const prediction = useMemo(() => predictNextStop(location, routeStops, visited), [location, routeStops, visited])
+  const selectedHook = getStopHook(selected.id)
   const currentIndex = routeStops.findIndex((stop) => stop.id === selected.id)
   const heading = location ? bearing(location, next || selected) : 0
   const guidance = useGuidanceRoute(location, next || selected, immersive)
@@ -157,8 +166,14 @@ function WalkContent({ spot, routeId, autoStart }: { spot: Spot; routeId: string
     setLocation(point)
     setLocationMessage(`位置已更新 · ${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}${point.accuracy ? ` · 精度约 ${Math.round(point.accuracy)} 米` : ''}`)
     const reached = routeStops.find((stop) => !visitedRef.current.includes(stop.id) && distanceMeters(point, stop) <= stop.radius)
-    if (reached) markVisited(reached.id, true)
-  }, [markVisited, routeStops])
+    if (reached) {
+      markVisited(reached.id, true)
+      // Auto-play on arrival: works once the user has unlocked audio with one
+      // tap (browser autoplay policy). narrate(..., automatic=true) returns
+      // false without that unlock instead of pretending to play.
+      if (!mainlineActiveRef.current) void narrateStop(reached, true)
+    }
+  }, [markVisited, narrateStop, routeStops])
 
   const refreshLocation = useCallback(async (silent = false) => {
     if (locatingRef.current) return
@@ -256,12 +271,15 @@ function WalkContent({ spot, routeId, autoStart }: { spot: Spot; routeId: string
           <button onClick={() => refreshLocation()} disabled={locating} aria-label="重新定位"><LocateFixed size={20} /></button>
         </div>
         {!immersive && <SpotMap spot={spot} stops={routeStops} activeStopId={selected.id} visited={visited} userLocation={location} userHeading={deviceHeading ?? location?.heading} walkingPath={walking.path} routeMessage={walking.message} routeLoading={routeLoading} onSelect={setSelectedId} />}
+        {prediction && <p className="prediction-card" aria-live="polite"><strong>按你的轨迹，下一站可能是「{prediction.stop.name}」</strong><span>{prediction.reason} · 直线 {formatDistance(prediction.distanceMeters)} · 置信度 {Math.round(prediction.confidence * 100)}%</span><small>按路线顺序、距离与行进方向推算；到站后自动播放讲解（首次需点一次“开始主线导航”解锁语音）。</small></p>}
+        {!prediction && location && <p className="prediction-card"><strong>这一程的站点都走完了</strong><span>没有下一站可预测。</span></p>}
         <p className="location-note"><LocateFixed size={14} />{locationMessage}</p>
         <button className="primary-button immersive-start" onClick={startMainline}><Expand size={19} />开始主线导航 · 完整讲故事</button>
       </section>
 
       <section className="current-story">
         <div className="story-heading"><div><p>第 {String(currentIndex + 1).padStart(2, '0')} 站 / {routeStops.length}</p><h2>{selected.name}</h2><span>{selected.subtitle}</span></div>{visited.includes(selected.id) && <span className="visited-stamp"><Check size={15} />已到</span>}</div>
+        {selectedHook && <p className="story-hook">“{selectedHook}”</p>}
         <p className="story-text">{selected.story}</p>
         <div className="look-note"><Navigation size={19} /><div><strong>此时，抬头看</strong><p>{selected.look}</p></div></div>
         <div className="story-actions"><button className="arrived-button" onClick={() => markVisited(selected.id)}><MapPin size={18} />{visited.includes(selected.id) ? '已在现场' : '我在现场'}</button><button className="read-button" onClick={() => narration.speakingId === selected.id ? pauseMainline() : playSelectedStory()}>{narration.speakingId === selected.id ? <Pause size={18} /> : <Play size={18} />}{narration.speakingId === selected.id ? '停止' : '听讲解'}</button><button className="read-button" onClick={() => setStoryOpen(true)}><BookOpen size={18} />读全文</button></div>
@@ -287,7 +305,7 @@ function WalkContent({ spot, routeId, autoStart }: { spot: Spot; routeId: string
     </div>
 
     {immersive && <TourNavigator spot={spot} route={route} stops={routeStops} selected={selected} visited={visited} location={location} deviceHeading={deviceHeading} locationMessage={locationMessage} walking={walking} guidance={guidance} routeLoading={routeLoading} voiceEnabled={narration.enabled} speakingId={narration.speakingId} speechProgress={narration.progress} mainline={{ active: mainlineActive, stage: mainlineStage, storyId: mainlineStoryId, doneIds: storyDoneIds }} onSelect={selectStop} onStep={step} onArrive={() => markVisited(selected.id)} onToggleMainline={() => mainlineActive ? pauseMainline() : startMainline()} onToggleVoice={() => narration.enabled ? (pauseMainline(), narration.setEnabled(false)) : narration.setEnabled(true)} onRelocate={() => refreshLocation()} onClose={() => { pauseMainline(); setImmersive(false) }} />}
-    {storyOpen && <StoryDialog title={selected.name} subtitle={selected.subtitle} onClose={() => setStoryOpen(false)}><p>{selected.story}</p><div className="look-note"><Navigation size={19} /><div><strong>此时，抬头看</strong><p>{selected.look}</p></div></div></StoryDialog>}
+    {storyOpen && <StoryDialog title={selected.name} subtitle={selected.subtitle} onClose={() => setStoryOpen(false)}>{selectedHook && <p className="story-hook">“{selectedHook}”</p>}<p>{selected.story}</p><div className="look-note"><Navigation size={19} /><div><strong>此时，抬头看</strong><p>{selected.look}</p></div></div></StoryDialog>}
     {confirmReset && <div className="dialog-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setConfirmReset(false)}><section className="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="reset-title"><h2 id="reset-title">重新走这一程？</h2><p>将清除{spot.name}「{route.name}」的 {visited.length} 条到站记录，其他路线与地图 Key 不受影响。</p><div><button onClick={() => setConfirmReset(false)}>保留进度</button><button onClick={reset}>确认重置</button></div></section></div>}
     {toast && <Toast message={toast} />}
   </main>

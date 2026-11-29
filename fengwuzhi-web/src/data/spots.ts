@@ -9,6 +9,8 @@ export interface TourStop {
   look: string
   stay: string
   minutes: number
+  /** Witty one-line opener, derived from the stop's own story. No new facts. */
+  hook?: string
 }
 
 export interface RouteOption {
@@ -160,3 +162,47 @@ export const spots: Spot[] = [
 ]
 
 export const getSpot = (id?: string) => spots.find((spot) => spot.id === id)
+
+/** Witty openers for the 36 built-in stops. Kept separate from `story` so the
+ *  factual narration text is untouched; audio scripts are hook + story for
+ *  future re-recording, while existing recordings still play the story. */
+export const stopHooks: Record<string, string> = {
+  wumen: '午门这地方，门洞一过，光线和气场一起换挡——先别急着赶路，退后三步再进门。',
+  taihemen: '太和门前这对铜狮，守的不是大门，是“先让你停下来、再让你往里走”的规矩。',
+  taihedian: '站在太和殿的台阶下，先数一数自己有多渺小——这正是它要的效果。',
+  zhongbao: '太和殿太大声了，中和殿赶紧出来打个圆场：大典之前，先深呼吸。',
+  qianging: '乾清宫的匾写着“正大光明”，可储君的名字，当年就藏在这块匾后头。',
+  yuhuayuan: '走了半天大殿，御花园终于让你把脖子放下来——看树，看石头，看天。',
+  lanxuetang: '一进园就被一堵墙挡住风景？别急，园林就爱先卖个关子。',
+  yuanxiangtang: '远香堂这名字，夏天一到，荷花的香味会先替你报到。',
+  xiaofeihong: '这座桥红得像一道彩虹，偏偏还要在水里再画一道。',
+  xiangzhou: '一艘永远不开走的船，停在池边等你上船——不用买票。',
+  sanyuan: '一座厅堂，南边赏荷北边赏花，等于一间房里住了两个季节。',
+  yushuitongzuo: '这间小轩的形状像一把折扇，坐进去，半个园子就被你扇进了眼里。',
+  duanqiao: '断桥其实没断，断的是雪——冬天来，桥面一半白一半不白，像没画完。',
+  baiti: '白堤一边是开阔的外湖，一边是收着的里湖，走同一条路，看两种西湖。',
+  pinghu: '到了平湖秋月，建筑识趣地退后一步，把主角让给了一整片湖。',
+  wenlange: '一座藏书楼，书差点在战火里散了，如今安安静静地坐在湖边。',
+  xiling: '西泠印社的路要慢慢走，石头上的字，比展柜里的印更会讲故事。',
+  xilingqiao: '走到西泠桥，湖和山重新摊开——这一程的句号，画在水面上。',
+  chengqiang: '登上城墙先别走，站稳了看：灰瓦的海洋里，市楼就是那座灯塔。',
+  xianya: '县衙的大门一关，主街的热闹就被隔在门外，剩下的全是规矩。',
+  nanmen: '南大街的铺子一家挨一家，抬头看门楼，比低头看商品有意思。',
+  xieqing: '协同庆的金库在地下，越往下走，脚步越轻——钱多的地方，说话都小声。',
+  shilou: '市楼站在街心，南北两条街都得绕着它走，像古城的十字路口站了个“交警”。',
+  rishengchang: '一张汇票能代替千里运银，靠的不是纸，是背后一整套认人的规矩。',
+  nanhu: '南湖像一面镜子，村子每天早上先照照自己，再开始过日子。',
+  nanhushuyuan: '书院挨着湖，读书声混着湖风，算是徽州最体面的“学区房”。',
+  shuizhen: '脚边这条小水沟，拐了九曲十弯，把全村人的日子都串起来了。',
+  yuezhao: '月沼只有半个月亮，村里人说月满则亏，留一半，才住得长久。',
+  lexutang: '祠堂不靠颜色抢眼，靠位置说话——它一站那儿，全村都知道中心在哪。',
+  chengzhi: '承志堂外墙高冷，进门却满眼木雕：徽商的房子，外冷内热。',
+  sanqiutian: '船一靠岸，汽车声就没了，剩下的只有脚步声和远处的琴声。',
+  zuimeizhuanjiao: '这个转角最近才红，可坡、墙和屋顶，早就约好了在这儿碰头。',
+  bagualou: '红穹顶的八卦楼，远远看着像个大蛋糕，走近才发现里面装着一屋子风琴。',
+  riguangyan: '爬上日光岩，刚才走过的坡路全拼成了一张地图，海也终于有了边。',
+  shuzhuang: '菽庄花园最会吊胃口：海明明就在旁边，偏要你走到桥中央才肯露面。',
+  gangzaihou: '走到港仔后，脚下的石板换成了细沙——这一程，终于可以坐下来听海了。',
+}
+
+export const getStopHook = (stopId: string) => stopHooks[stopId]

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { spots, type TourStop } from '../data/spots'
+import { getStopHook, spots, type TourStop } from '../data/spots'
 
 type CapsuleSpeech = {
   speakText?: (text: string) => void | Promise<void>
@@ -166,7 +166,11 @@ export function useNarration() {
   }, [])
 
   const narrate = useCallback((stop: TourStop, automatic = false) => {
-    const text = `${stop.name}。\n\n${stop.story}\n\n此时，请抬头看。${stop.look}`
+    // Witty hook is part of the spoken script for TTS. Pre-recorded audio
+    // plays the original story only; the hook is shown on screen and will be
+    // part of the script when recordings are re-made (see stopHooks).
+    const hook = getStopHook(stop.id)
+    const text = hook ? `${stop.name}。${hook}\n\n${stop.story}\n\n此时，请抬头看。${stop.look}` : `${stop.name}。\n\n${stop.story}\n\n此时，请抬头看。${stop.look}`
     return runSpeech(text, stop.id, automatic, { audioUrl: recordedAudioUrl(stop), mode: 'story' })
   }, [runSpeech])
   const announce = useCallback((text: string) => runSpeech(text, 'navigation', true, { mode: 'navigation' }), [runSpeech])

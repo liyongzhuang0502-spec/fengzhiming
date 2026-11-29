@@ -18,7 +18,12 @@ export default function Home() {
   const [localMode, setLocalMode] = useState(hasLocalKeys())
   const navigate = useNavigate()
   const searchRef = useRef<HTMLInputElement>(null)
-  const featured = spots[0]
+  // Featured spot rotates by calendar day so the home page does not pretend
+  // 故宫 is a weekly editorial pick every day.
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000)
+  const featured = spots[dayOfYear % spots.length]
+  const featuredStart = featured.stops[0]?.name || ''
+  const capabilityReady = localMode
 
   useEffect(() => { const handler = () => setLocalMode(hasLocalKeys()); window.addEventListener('focus', handler); return () => window.removeEventListener('focus', handler) }, [])
 
@@ -77,20 +82,29 @@ export default function Home() {
     </section>}
 
     <section className="featured-section">
-      <div className="section-kicker"><span>本周主推</span><span>北京 · 六百年宫城</span></div>
+      <div className="section-kicker"><span>今日主推 · 每天轮换</span><span>{featured.city} · {featured.stops.length} 站随行</span></div>
       <Link to={`/spot/${featured.id}`} className="featured-card">
-        <img src={featured.cover} alt="故宫太和殿与三层汉白玉台基" />
+        <img src={featured.cover} alt={`${featured.name}风物`} />
         <div className="featured-scrim" />
         <div className="featured-copy"><span className="light-pill">{featured.category}</span><h2>{featured.name}</h2><p>{featured.summary}</p><span className="image-link">先读风物 <ArrowRight size={18} /></span></div>
-        <span className="vertical-mark">紫禁城<br />随行六站</span>
+        <span className="vertical-mark">{featured.name}<br />随行{featured.stops.length}站</span>
       </Link>
-      <Link to={`/walk/${featured.id}`} className="walk-cta"><span><small>从午门出发</small>{featured.stops.length} 站 · 随行讲解</span><span className="cta-arrow"><ArrowRight size={22} /></span></Link>
+      <Link to={`/walk/${featured.id}`} className="walk-cta"><span><small>从{featuredStart}出发</small>{featured.stops.length} 站 · 随行讲解</span><span className="cta-arrow"><ArrowRight size={22} /></span></Link>
+    </section>
+
+    <section className="capability-section" aria-label="功能状态">
+      <div className="section-title"><h2>现在能用什么</h2><span>没有 Key 也不装样子</span></div>
+      <ul className="capability-list">
+        <li><strong>可用</strong><span>内置 {spots.length} 景区浏览、路线、文字讲解与预录音频、到站打卡、离线示意图</span></li>
+        <li><strong>{capabilityReady ? '可用' : '未配置'}</strong><span>真实底图、全国搜索、步行道路与逐段导航——{capabilityReady ? '本机 Key 已配置' : '需要本机高德 Key，见地图设置'}</span></li>
+        <li><strong>未核实</strong><span>非内置景区：有 Key 才可搜索生成路线，讲解内容以现场导览牌为准，不会凭空编造</span></li>
+      </ul>
     </section>
 
     <section className="selection-section">
-      <div className="section-title"><h2>别处，也有故事</h2><span>精选 {spots.length - 1} 处</span></div>
+      <div className="section-title"><h2>别处，也有故事</h2><span>精选 {spots.filter((s) => s.id !== featured.id).length} 处</span></div>
       <div className="spot-rail">
-        {spots.slice(1).map((spot, index) => <Link to={`/spot/${spot.id}`} className="spot-card" key={spot.id}>
+        {spots.filter((s) => s.id !== featured.id).map((spot, index) => <Link to={`/spot/${spot.id}`} className="spot-card" key={spot.id}>
           <div className="spot-image"><img src={spot.cover} alt={spot.name} loading="lazy" /><span>0{index + 2}</span></div>
           <div className="spot-card-copy"><p>{spot.city} · {spot.category}</p><h3>{spot.name}</h3><span>{spot.stops.length} 站随行 <ArrowRight size={15} /></span></div>
         </Link>)}
