@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowRight, ChevronRight, KeyRound, LocateFixed, Map, MapPin, Search, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronRight, KeyRound, LocateFixed, Map, MapPin, Search, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { spots } from '../data/spots'
 import { hasLocalKeys, placeSearch, type Poi } from '../lib/amap'
@@ -92,14 +92,14 @@ export default function Home() {
       <Link to={`/walk/${featured.id}`} className="walk-cta"><span><small>从{featuredStart}出发</small>{featured.stops.length} 站 · 随行讲解</span><span className="cta-arrow"><ArrowRight size={22} /></span></Link>
     </section>
 
-    <section className="capability-section" aria-label="功能状态">
-      <div className="section-title"><h2>现在能用什么</h2><span>没有 Key 也不装样子</span></div>
+    <details className="capability-fold" aria-label="功能状态">
+      <summary><span>现在能用什么</span><span className="capability-chips"><i>内置 {spots.length} 景区可用</i><i>{capabilityReady ? '地图已配' : '地图未配'}</i></span><ChevronDown size={15} /></summary>
       <ul className="capability-list">
         <li><strong>可用</strong><span>内置 {spots.length} 景区浏览、路线、文字讲解与预录音频、到站打卡、离线示意图</span></li>
         <li><strong>{capabilityReady ? '可用' : '未配置'}</strong><span>真实底图、全国搜索、步行道路与逐段导航——{capabilityReady ? '本机 Key 已配置' : '需要本机高德 Key，见地图设置'}</span></li>
         <li><strong>未核实</strong><span>非内置景区：有 Key 才可搜索生成路线，讲解内容以现场导览牌为准，不会凭空编造</span></li>
       </ul>
-    </section>
+    </details>
 
     <section className="selection-section">
       <div className="section-title"><h2>别处，也有故事</h2><span>精选 {spots.filter((s) => s.id !== featured.id).length} 处</span></div>

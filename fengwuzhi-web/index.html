@@ -7,6 +7,19 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="description" content="风物志——走到哪一站，就讲哪一站。你的景区随行向导。" />
     <title>风物志 · 景区随行解读</title>
+    <script>
+      // The app routes by hash (HashRouter) and builds with a relative base
+      // for the Android WebView / subpath previews. A path-style deep link
+      // such as /spot/shenzhenwan therefore resolves ./assets/... under
+      // /spot/ and white-screens. Rewrite it to the hash route, keeping any
+      // subpath the app is served from, before the bundle is requested.
+      ;(function () {
+        if (location.hash) return
+        var match = location.pathname.match(/^(.*?)(\/(?:spot|walk|settings)(?:\/.*)?)$/)
+        if (!match) return
+        location.replace(match[1] + '/#' + match[2] + location.search)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

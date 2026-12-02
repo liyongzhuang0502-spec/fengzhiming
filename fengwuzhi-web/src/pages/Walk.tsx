@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, BookOpen, Check, CheckCircle2, Compass, Expand, LoaderCircle, LocateFixed, MapPin, Navigation, Pause, Play, RefreshCw, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, Compass, Expand, LoaderCircle, LocateFixed, MapPin, Navigation, Pause, Play, RefreshCw, RotateCcw, Volume2, VolumeX } from 'lucide-react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { spots, type Spot } from '../data/spots'
 import { routeForSpot, stopsForRoute, getSpotRoutes } from '../data/routes'
@@ -63,6 +63,7 @@ function WalkContent({ spot, routeId, autoStart }: { spot: Spot; routeId: string
   const [locationMessage, setLocationMessage] = useState('定位后可显示距离与方向')
   const [toast, setToast] = useState('')
   const [storyOpen, setStoryOpen] = useState(false)
+  const [storyExpanded, setStoryExpanded] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [immersive, setImmersive] = useState(false)
   const [mainlineActive, setMainlineActive] = useState(false)
@@ -241,6 +242,7 @@ function WalkContent({ spot, routeId, autoStart }: { spot: Spot; routeId: string
   }, [autoStart, startMainline])
   const selectStop = (id: string) => {
     if (!mainlineActive) stopSpeech()
+    setStoryExpanded(false)
     setSelectedId(id)
   }
   const playSelectedStory = () => {
@@ -280,7 +282,8 @@ function WalkContent({ spot, routeId, autoStart }: { spot: Spot; routeId: string
       <section className="current-story">
         <div className="story-heading"><div><p>第 {String(currentIndex + 1).padStart(2, '0')} 站 / {routeStops.length}</p><h2>{selected.name}</h2><span>{selected.subtitle}</span></div>{visited.includes(selected.id) && <span className="visited-stamp"><Check size={15} />已到</span>}</div>
         {selectedHook && <p className="story-hook">“{selectedHook}”</p>}
-        <p className="story-text">{selected.story}</p>
+        <p className={`story-text ${storyExpanded ? '' : 'clamped'}`}>{selected.story}</p>
+        <button className="expand-toggle story-toggle" onClick={() => setStoryExpanded(!storyExpanded)} aria-expanded={storyExpanded}>{storyExpanded ? '收起讲稿' : '展开讲稿'}<ChevronDown size={16} /></button>
         <div className="look-note"><Navigation size={19} /><div><strong>此时，抬头看</strong><p>{selected.look}</p></div></div>
         <div className="story-actions"><button className="arrived-button" onClick={() => markVisited(selected.id)}><MapPin size={18} />{visited.includes(selected.id) ? '已在现场' : '我在现场'}</button><button className="read-button" onClick={() => narration.speakingId === selected.id ? pauseMainline() : playSelectedStory()}>{narration.speakingId === selected.id ? <Pause size={18} /> : <Play size={18} />}{narration.speakingId === selected.id ? '停止' : '听讲解'}</button><button className="read-button" onClick={() => setStoryOpen(true)}><BookOpen size={18} />读全文</button></div>
         <div className="stay-advice"><span>建议停留</span><strong>{selected.stay}</strong><button className={narration.enabled ? 'voice-setting on' : 'voice-setting'} onClick={() => narration.enabled ? (narration.stop(), narration.setEnabled(false)) : narration.setEnabled(true)}>{narration.enabled ? <Volume2 size={15} /> : <VolumeX size={15} />}到站语音{narration.enabled ? '开' : '关'}</button></div>

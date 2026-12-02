@@ -23,6 +23,7 @@ function SpotDetailContent({ spot }: { spot: Spot }) {
   const routes = useMemo(() => getSpotRoutes(spot), [spot])
   const [routeId, setRouteId] = useState(routes[0]?.id || 'classic')
   const [openStop, setOpenStop] = useState<string | null>(null)
+  const [readingOpen, setReadingOpen] = useState(false)
   const [toast, setToast] = useState('')
   const activeRoute = routes.find((item) => item.id === routeId) || routes[0]
   const stops = useMemo(() => stopsForRoute(spot, activeRoute), [spot, activeRoute])
@@ -55,7 +56,8 @@ function SpotDetailContent({ spot }: { spot: Spot }) {
 
     <section className="reading-section">
       <SectionTitle>{spot.dynamic ? '出发前，先看这一程' : '先读这一处'}</SectionTitle>
-      {readingLabels.map((label, i) => <article className="reading-block" key={label}><h3><span>{['壹', '贰', '叁'][i]}</span>{label}</h3><p>{spot.sections[i]}</p></article>)}
+      <button className="expand-toggle" onClick={() => setReadingOpen(!readingOpen)} aria-expanded={readingOpen}>{readingOpen ? '收起详细介绍' : '展开详细介绍'}<ChevronDown size={16} /></button>
+      {readingOpen && readingLabels.map((label, i) => <article className="reading-block" key={label}><h3><span>{['壹', '贰', '叁'][i]}</span>{label}</h3><p>{spot.sections[i]}</p></article>)}
     </section>
 
     <section className="route-section">
@@ -79,7 +81,7 @@ function SpotDetailContent({ spot }: { spot: Spot }) {
       <div className="detail-stop-list">
         {stops.map((stop, i) => <article className={`detail-stop ${openStop === stop.id ? 'open' : ''}`} key={stop.id}>
           <button onClick={() => setOpenStop(openStop === stop.id ? null : stop.id)} aria-expanded={openStop === stop.id}>
-            <span className="stop-index">{String(i + 1).padStart(2, '0')}</span><span><strong>{stop.name}</strong><small>{stop.subtitle}</small></span><span className="stop-time">{stop.stay}<ChevronDown size={17} /></span>
+            <span className="stop-index">{String(i + 1).padStart(2, '0')}</span><span><strong>{stop.name}</strong><small className="stop-hook-line">{getStopHook(stop.id) ? `“${getStopHook(stop.id)}”` : stop.subtitle}</small></span><span className="stop-time">{stop.stay}<ChevronDown size={17} /></span>
           </button>
           {openStop === stop.id && <div className="stop-expand">{getStopHook(stop.id) && <p className="story-hook">“{getStopHook(stop.id)}”</p>}<p>{stop.story}</p><div><Navigation size={16} /><span><strong>抬头看</strong>{stop.look}</span></div></div>}
         </article>)}
@@ -88,8 +90,11 @@ function SpotDetailContent({ spot }: { spot: Spot }) {
     </section>
 
     <section className="notes-section">
-      <div className="notes-column"><SectionTitle>{spot.dynamic ? '这一程的亮点' : '三个看点'}</SectionTitle><ol>{spot.highlights.map((item, i) => <li key={item}><span>0{i + 1}</span>{item}</li>)}</ol></div>
-      <div className="notes-column green-notes"><SectionTitle>怎么游更好</SectionTitle><ol>{spot.tips.map((item) => <li key={item}><Check size={17} />{item}</li>)}</ol></div>
+      <div className="notes-column"><SectionTitle>{spot.dynamic ? '这一程的亮点' : '三个看点'}</SectionTitle><ul className="highlight-chips">{spot.highlights.map((item) => <li key={item}>{item}</li>)}</ul></div>
+      <details className="tips-fold">
+        <summary>怎么游更好 · {spot.tips.length} 条<ChevronDown size={16} /></summary>
+        <ol>{spot.tips.map((item) => <li key={item}><Check size={17} />{item}</li>)}</ol>
+      </details>
     </section>
 
     <section className="arrival-section">

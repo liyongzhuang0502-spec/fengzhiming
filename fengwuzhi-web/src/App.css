@@ -53,7 +53,7 @@
 .featured-copy { position: absolute; left: 24px; right: 24px; bottom: 26px; color: var(--color-on-dark); }
 .light-pill { display: inline-flex; border: 1px solid currentColor; padding: 2px 10px; border-radius: 30px; font-size: 12px; }
 .featured-copy h2 { font-size: 52px; letter-spacing: .18em; line-height: 1.2; margin: 9px 0; }
-.featured-copy p { font-size: 15px; line-height: 1.75; max-width: 29em; }
+.featured-copy p { font-size: 15px; line-height: 1.75; max-width: 29em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .image-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 16px; font-size: 13px; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
 .vertical-mark { position: absolute; right: 18px; top: 22px; color: var(--color-on-dark); border: 1px solid currentColor; padding: 8px 6px; font-family: 'Fengwu Serif', serif; font-size: 12px; line-height: 1.6; writing-mode: vertical-rl; letter-spacing: .16em; }
 .walk-cta { min-height: 74px; background: var(--color-primary); color: var(--color-on-dark); display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 12px 22px; margin-top: 10px; border-radius: 3px; transition: background 180ms ease, transform 180ms ease; }
@@ -65,7 +65,7 @@
 .selection-section { margin-top: 36px; }
 .spot-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 72%); gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
 .spot-card { scroll-snap-align: start; background: var(--color-surface); border-bottom: 3px solid var(--color-secondary); }
-.spot-image { height: 164px; position: relative; overflow: hidden; }
+.spot-image { height: 208px; position: relative; overflow: hidden; }
 .spot-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 240ms ease; }
 .spot-card:hover img { transform: scale(1.04); }
 .spot-image > span { position: absolute; left: 12px; top: 8px; color: var(--color-on-dark); font-family: 'Fengwu Serif', serif; font-size: 24px; text-shadow: 0 1px 6px var(--scrim-dark); }
@@ -576,3 +576,31 @@ svg.spinning { animation: spin 900ms linear infinite; }
   .detail-start-dock .primary-button { min-width: 130px; padding-inline: 12px; }
   .poi-row > em { display: none; }
 }
+
+/* 页面优化：文字默认收起，景观优先 */
+.expand-toggle { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; color: var(--color-primary); font-size: 13px; font-weight: 650; }
+.expand-toggle svg { transition: transform 180ms ease; }
+.expand-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.reading-section .expand-toggle { margin-bottom: 6px; }
+.story-toggle { margin-top: 2px; }
+.story-text.clamped { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.detail-stop > button > span { min-width: 0; }
+.stop-hook-line { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.highlight-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.highlight-chips li { border: 1px solid var(--color-border); background: var(--color-surface); padding: 6px 12px; border-radius: 30px; font-size: 13px; }
+.tips-fold { border-top: 1px solid var(--color-border); }
+.tips-fold summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; cursor: pointer; list-style: none; font-size: 15px; font-weight: 650; }
+.tips-fold summary::-webkit-details-marker { display: none; }
+.tips-fold summary svg { flex: none; color: var(--color-text-soft); transition: transform 180ms ease; }
+.tips-fold[open ] summary svg { transform: rotate(180deg); }
+.tips-fold ol { list-style: none; margin: 0; padding: 0; }
+.tips-fold li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 0; border-top: 1px solid var(--color-border); font-size: 14px; }
+.tips-fold li > svg { flex: none; color: var(--color-secondary); margin-top: 4px; }
+.capability-fold { margin-top: 36px; border-top: 1px solid var(--color-border); }
+.capability-fold summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; cursor: pointer; list-style: none; }
+.capability-fold summary::-webkit-details-marker { display: none; }
+.capability-fold summary > span:first-child { font-size: 18px; font-weight: 650; }
+.capability-fold summary > svg { flex: none; color: var(--color-text-soft); transition: transform 180ms ease; }
+.capability-fold[open ] summary > svg { transform: rotate(180deg); }
+.capability-chips { display: flex; gap: 6px; }
+.capability-chips i { border: 1px solid var(--color-border); background: var(--color-surface); padding: 3px 9px; border-radius: 30px; font-size: 11px; font-style: normal; color: var(--color-text-soft); white-space: nowrap; }
