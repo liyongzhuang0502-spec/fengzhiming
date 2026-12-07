@@ -1,0 +1,635 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天坛 · 游览讲解</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#19392e;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}header{height:70px;background:#fff;border-bottom:1px solid #d8dfd6;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,calc((100vw - 1020px)/2));white-space:nowrap}header strong{font-size:20px;letter-spacing:.06em}.logo{display:inline-grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#194c3d;color:white;margin-right:10px;vertical-align:middle}svg{width:21px;height:21px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.muted,small{color:#52695d}.wrap{max-width:1060px;padding:40px 20px;margin:auto}.heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:.04em}h2{font-size:20px}button,.btn{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #cdd7ce;border-radius:12px;padding:10px 16px;min-height:46px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d17b27;outline-offset:3px}button:hover{filter:brightness(.96)}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,1fr);gap:20px;align-items:start}.panel{background:#fff;border:1px solid #d6dfd5;border-radius:22px;overflow:hidden}.cover{position:relative;isolation:isolate;overflow:hidden;min-height:224px;background:#164e40;color:#fff;padding:26px 30px;display:flex;align-items:start;flex-direction:column;justify-content:space-between}.cover small{color:#d5e7d8}.cover h2{font-size:42px;letter-spacing:.08em;line-height:1.4}.mode{background:#dff0ca;color:#21482e;border-radius:30px;padding:5px 13px;font-weight:650;font-size:14px}.manual{background:#f5dfb7;color:#533c19}.art{position:absolute;z-index:-1;right:-29px;top:8%;width:53%;height:93%;color:#b8d6b1;opacity:.75}.player,.route,.aux{padding:24px}.between,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row{justify-content:flex-start}.status{font-weight:700}.time{font:14px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#536c5d}.slider{width:100%;accent-color:#245d46;height:30px;margin:8px 0 0;cursor:pointer}.controls{display:flex;gap:9px;align-items:center;margin-top:16px}.primary{background:#205740;color:white;border-color:#205740;flex:1;font-weight:650}.controls button svg{margin-right:5px}.controls .jump{width:46px;padding:0;font-size:15px;font-weight:650}.jump span{display:block;font-size:12px;line-height:1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions:empty{display:none}.actions button{flex:1}.note{background:#edf3e9;padding:14px;border-radius:10px;margin-top:14px}.more{margin-top:20px;border-top:1px solid #dee4dc;padding-top:12px}summary{cursor:pointer;padding:10px 0;font-weight:600}.more p{margin:9px 0}.side{display:grid;gap:16px}.route>p{margin-top:5px}.stops{margin:18px 0 0}.stop{position:relative;display:flex;align-items:center;gap:14px;min-height:53px}.stop:first-child:after{content:"";position:absolute;left:7px;top:36px;height:32px;border-left:2px dashed #a9bbaa}.dot{width:16px;height:16px;border:2px solid #91a69a;border-radius:50%;background:#fff}.now{border:4px solid #2e654a;background:#cee2b8}.stop small{margin-left:auto}.nav{display:flex;gap:10px}.nav button{flex:1;display:grid;place-items:center;gap:6px;padding:14px 4px;font-weight:600;background:#fff}.nav svg{width:24px;height:24px}.foot{margin-top:20px;font-size:14px;color:#607065}.aux{max-width:650px}.item{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:8px;text-align:left}.aux h2{margin:20px 0 8px}.tag{font-size:14px;color:#52695d}.schematic{padding:24px;background:#eaf0e6;border-radius:12px;margin:18px 0}.return{margin-bottom:15px}.explore{margin-top:15px;padding:18px 24px}.explore small{display:block}.hidden{display:none!important}a{color:inherit}.review label{display:block;margin:12px 0}select{font:inherit;padding:10px;border-radius:8px}.review p{margin:12px 0}
+@media(max-width:740px){header{height:54px;padding:0 16px}header strong{font-size:17px}.wrap{padding:16px 12px 24px}.layout{grid-template-columns:1fr;gap:12px}.heading{margin:0 3px 12px}h1{font-size:23px}.cover{min-height:155px;padding:17px 20px}.cover h2{font-size:32px}.player,.route,.aux{padding:15px 17px}.controls{margin-top:8px;flex-wrap:wrap}.controls button{padding:9px 10px}.more{margin-top:10px;padding-top:3px}.side{gap:10px}.panel{border-radius:16px}.stops{display:flex;gap:12px;margin:8px 0 0}.stop{min-height:36px;gap:5px;flex-wrap:wrap;font-size:15px}.stop:first-child:after{display:none}.stop small{font-size:12px}.nav button{display:flex;justify-content:center;padding:9px}.art{width:47%}.foot{margin-top:12px}}
+header{height:54px}.wrap{max-width:680px;padding:20px 16px 32px}.tour{max-width:570px;margin:auto}.routehead{padding:0 2px 10px}.routehead h1{font-size:23px}.routehead strong{font-size:15px}.mini{position:relative;display:block;width:100%;height:88px;overflow:hidden;background:#e4eddf;padding:0;border-color:#cfdbca}.mini > svg:first-child{width:100%;height:100%;stroke:#748c70}.mini .roads{stroke:#f8faf5;stroke-width:8}.mini .trail{stroke:#3d7157;stroke-width:3}.mini circle{fill:white;stroke:#356349}.mini .locator{fill:#ca8a32;stroke:white;stroke-width:3}.where,.maplink{position:absolute;background:#fffffff2;padding:3px 8px;border-radius:7px;font-size:13px}.where{bottom:5px;left:8px}.where svg{width:16px}.maplink{top:6px;right:8px}.listen{margin:12px 0;background:white;border:1px solid #d5dfd3;border-radius:16px;padding:16px 20px}.listen h2{font-size:30px;margin:6px 0}.caption{font-size:18px;line-height:1.55;min-height:2.9em}.listen .more{margin:3px 0 0;padding:0;border:0}.listen summary{font-size:14px;color:#516858;padding:8px 0}.transport,.subactions{display:flex;justify-content:center;align-items:center;gap:18px}.transport{margin:8px 0}.transport button{display:grid;place-content:center;line-height:1.1}.transport small{font-size:13px;color:inherit}.round{border:0;background:#205740;color:white;border-radius:50%;width:68px;height:68px}.round svg{margin:0 auto 4px;width:24px;height:24px}.skip,.linkbtn{background:transparent;border:0}.skip{font-size:24px}.subactions{gap:6px;flex-wrap:wrap}.subactions button{font-size:15px}.subactions .restore{background:#eaf3e8}.destination{display:flex;gap:7px;align-items:center;background:#f2e9d6;border-radius:10px;padding:10px 12px}.destination small{margin-left:auto}.tour .nav{margin:10px 0}.tour .nav button{display:flex;align-items:center;justify-content:center}.foot{text-align:center}@media(max-width:740px){.wrap{padding:12px}.listen{padding:12px 16px}.mini{height:72px}.routehead h1{font-size:20px}.round{width:64px;height:64px}}
+
+/* The route and transcript stay above the separate player controls. */
+body { background: #f8f7f3; }
+.routehead { padding-bottom: 6px; }
+.route-meter {
+  height: 4px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: #e2e8e0;
+  overflow: hidden;
+}
+.route-meter span { display: block; height: 100%; background: #326456; }
+.mini { background: #e9f2ee; border-color: #dbe7e0; }
+.listen { margin: 12px 0 6px; }
+.listen .caption { min-height: 0; }
+.listen .more { margin-top: 5px; }
+.deck { padding: 0 6px 10px; }
+.deck .transport { margin: 6px 0; }
+.deck .subactions button { padding: 6px 12px; background: transparent; }
+.tour .nav button { font-size: 14px; min-height: 48px; }
+.tour .nav svg { width: 19px; height: 19px; }
+.nav .ask { background: #e9f2ed; border-color: #c2d8ca; }
+
+.chat {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  width: 100%;
+  max-width: 570px;
+  margin: auto;
+  height: calc(100dvh - 106px);
+  min-height: 275px;
+}
+.chat-header, .question-player, .composer { padding: 10px 14px; }
+.chat-header, .question-player { display: flex; align-items: center; gap: 10px; }
+.chat-header { flex-wrap: wrap; }
+.chat-header h1 { font-size: 20px; }
+.chat-header button, .question-player button, .composer button { padding: 7px 10px; }
+.question-player {
+  justify-content: space-between;
+  background: #edf4ef;
+  border-top: 1px solid #e2ebe3;
+  border-bottom: 1px solid #dae5dc;
+  min-height: 60px;
+}
+.chat-track small, .chat-tools small { font-size: 14px; }
+.messages { overflow-y: auto; padding: 14px; }
+.chat-intro { color: #52695d; }
+.message {
+  width: fit-content;
+  max-width: 86%;
+  margin-bottom: 10px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #f1f3ee;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.message.visitor { margin-left: auto; background: #e1eee5; }
+.composer { border-top: 1px solid #dae5dc; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+.composer form { display: flex; gap: 8px; }
+.composer form button { flex: 0 0 auto; }
+.composer input {
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  padding: 8px 12px;
+  border: 1px solid #cbd9cf;
+  border-radius: 10px;
+}
+.composer button:disabled { opacity: .5; cursor: default; }
+.chat-tools { margin-top: 7px; flex-wrap: wrap; }
+.chat-tools button { border: 0; }
+.capture-panel { margin-bottom: 8px; padding: 8px; border-radius: 8px; background: #f6eddb; }
+.capture-panel p { margin-bottom: 4px; }
+@media (max-width: 740px) {
+  .chat { height: calc(100dvh - 78px); }
+  .tour .nav { gap: 5px; }
+  .tour .nav button { padding-inline: 3px; gap: 4px; }
+}
+.cue-preview {
+  display: grid;
+  gap: 3px;
+  margin: 10px 0 7px;
+  line-height: 1.55;
+}
+.cue-preview p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #516858;
+}
+.cue-preview .current {
+  color: #19392e;
+  background: #eaf3e8;
+  border-radius: 7px;
+  font-weight: 700;
+}
+.cue-preview p { padding: 2px 7px; }
+.listen .transcript-actions button {
+  padding: 8px 5px;
+  border: 0;
+  font-size: 14px;
+}
+.favorite[aria-pressed="true"] svg { fill: currentColor; }
+.transport {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  justify-items: center;
+}
+.transport > button { padding-inline: 5px; }
+.transport > button:first-child { grid-column: 2; }
+.transport .rate {
+  min-height: 46px;
+  min-width: 52px;
+  max-width: 100%;
+  padding: 4px;
+  background: #edf4ef;
+  color: inherit;
+  border: 1px solid #cdd7ce;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.transcript-dialog {
+  width: min(92vw, 550px);
+  max-height: 82dvh;
+  padding: 0;
+  color: inherit;
+  border: 1px solid #cdd7ce;
+  border-radius: 16px;
+}
+.transcript-dialog::backdrop { background: #10271e80; }
+.transcript-shell { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 80dvh; }
+.transcript-head, .transcript-controls { padding: 10px 14px; background: #f5f8f3; }
+.transcript-head h2 { font-size: 18px; }
+.transcript-controls { flex-wrap: wrap; }
+.transcript-body {
+  position: relative;
+  overflow: auto;
+  min-height: min(30dvh, 160px);
+  padding: 14px;
+}
+.transcript-body p { margin: 0 0 14px; }
+
+.deck .subactions { gap: 7px 12px; }
+.deck .subactions .restore {
+  border: 1px solid #94b6a4;
+  background: #fff;
+  font-weight: 650;
+}
+.deck .subactions .restore-primary {
+  border-color: #205740;
+  background: #205740;
+  color: #fff;
+  font-weight: 650;
+}
+.deck .subactions .linkbtn { color: #245d46; text-decoration: underline; text-underline-offset: 3px; }
+.listen .manual-fallback { margin-top: 10px; }
+.foot .review-link { margin-inline-start: 6px; padding: 0; border: 0; background: none; text-decoration: underline; }
+.map-page { margin: auto; }
+.map-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+.map-summary span { display: block; color: #52695d; font-size: 14px; }
+.map-diagram { overflow: hidden; border-radius: 12px; background: #f3f6ed; }
+.map-diagram svg { display: block; width: 100%; height: auto; }
+.map-diagram text {
+  fill: #19392e;
+  stroke: none;
+  font: 600 15px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.map-diagram .map-ground { fill: #e5eddd; stroke: none; }
+.map-diagram .map-branch { stroke: #9fae9a; stroke-width: 3px; stroke-dasharray: 4 6; }
+.map-diagram .map-route { stroke: #327252; stroke-width: 7px; }
+.map-diagram .map-stop { fill: white; stroke: #327252; stroke-width: 3px; }
+.map-diagram .map-you { fill: #aa5715; stroke: white; stroke-width: 2px; }
+.map-diagram .map-junction { fill: white; stroke: #327252; stroke-width: 2px; }
+.map-diagram .map-side-label { fill: #52695d; font-size: 13px; }
+.map-guidance { margin: 12px 0 5px; }
+.map-note { font-size: 14px; margin-bottom: 12px; }
+
+</style>
+<header><strong><span class="logo" id="brand"></span>天坛游览讲解</strong><small>交互草稿 · V6</small></header><main class="wrap" id="app"></main>
+<dialog class="transcript-dialog" id="transcript-dialog" aria-labelledby="transcript-title">
+  <div class="transcript-shell">
+    <div class="transcript-head between">
+      <h2 id="transcript-title"></h2>
+      <form method="dialog"><button autofocus>收起</button></form>
+    </div>
+    <div class="transcript-body" id="transcript-body" tabindex="0"></div>
+    <div class="transcript-controls between">
+      <span class="time" id="transcript-position"></span>
+      <button type="button" id="transcript-locate">回到播放位置</button>
+      <button type="button" id="transcript-play">暂停讲解</button>
+    </div>
+  </div>
+</dialog>
+<script>
+const icons={heart:'<path d="M12 20.2 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7z"/>',head:'<path d="M4 15v-3a8 8 0 0116 0v3M4 13h4v7H6a2 2 0 01-2-2zm16 0h-4v7h2a2 2 0 002-2z"/>',map:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',play:'<path d="m7 4 12 8-12 8z" fill="currentColor"/>',next:'<path d="m5 5 10 7-10 7zm13 0v14"/>',pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1114 0z"/><circle cx="12" cy="10" r="2"/>'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
+brand.innerHTML=icon('head');
+const art='<svg class="art" viewBox="0 0 280 195" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1">'+[66,57,47,37].map((r,i)=>'<ellipse cx="153" cy="'+(147-i*12)+'" rx="'+r*1.9+'" ry="'+r*.46+'"/><path d="M'+(153-r*1.9)+' '+(147-i*12)+'v-6a'+r*1.9+' '+r*.46+' 0 0 1 '+r*3.8+' 0v6"/>').join('')+Array.from({length:22},(_,i)=>{let a=i*2*Math.PI/22,x=153+71*Math.cos(a),y=103+17*Math.sin(a);return '<path d="M'+x+' '+y+'v-9m-2 0h4"/>'}).join('')+'<ellipse cx="153" cy="95" rx="71" ry="17"/><ellipse cx="153" cy="102" rx="16" ry="4"/><path opacity=".32" d="m12 167 176-79m-83 104 155-85M26 123l202 64M56 91l208 69"/></g></svg>';
+const names=['圜丘坛','天心石','具服台','皇穹宇主殿','东配殿','西配殿','三音石','回音壁','九龙柏'];
+const copy=['圜丘坛由三层圆形石台组成。请把目光移向上层坛面，留意石板向外展开的排列。','请看圜丘坛最上层的中央。脚下这块圆形石板称为天心石，四周的石板从这里向外一圈圈展开。','具服台是祭祀准备相关的讲解点。听完这一段，可以继续沿原路线游览。','请先看院落中央的皇穹宇主殿，再观察东西两侧的配殿。','面向主殿，留意东侧配殿与院落的关系。','请看西侧配殿，观察它与东配殿的对称布局。','三音石是院内体验声音反射的讲解点。','沿着院墙观察弧形墙面，留意声音在这里传播的特点。','请观察古柏树干上盘曲的纹理。'];
+const zone=i=>i<2?'圜丘':i===2?'具服台':i===8?'九龙柏':'皇穹宇';
+const groups={'圜丘':[0,1],'皇穹宇':[3,4,5,6,7],'九龙柏':[8],'具服台':[2]};
+const length=[120,156,90,135,75,80,105,95,85],clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+let id=1,t=40,mode='auto',paused=false,pos='圜丘',origin=pos,mark=null,explored=null,speed=1,consumed=true,visited=new Set([0,1]),done=new Set([0]),fav=new Set();
+let reviewing=location.hash==='#review';
+const page=()=>location.hash.slice(1)||'p09';
+function start(i,m,seconds=0){id=i;t=seconds;mode=m;paused=false;visited.add(i)}
+function wait(){mode='wait';paused=false}
+function advance(i){const a=groups[pos]||[],j=a.indexOf(i);const n=j<0?undefined:a.slice(j+1).find(k=>!done.has(k));if(n===undefined)wait();else start(n,'auto')}
+function candidate(){if(!consumed && groups[pos]){consumed=true;const k=groups[pos][0];if(!done.has(k)){start(k,'auto');return true}}return false}
+function finish(){done.add(id);explored=id;if(mark?.id===id)mark=null;if(mode==='manual'){if(!candidate()){if(pos===origin&&mark){mode='choice';paused=false}else wait()}}else advance(id)}
+function selectTrack(i) {
+  if (mode === 'auto') {
+    mark = { id, t };
+    origin = zone(id);
+  } else if (mode !== 'manual' && !mark) {
+    origin = pos;
+  }
+  start(i, 'manual');
+  returnToTour();
+}
+
+function recover() {
+  if (mode !== 'manual' && mode !== 'choice') return;
+  if (candidate()) return;
+  if (mode === 'choice' && mark && zone(mark.id) === pos) advance(mark.id);
+  else wait();
+}
+function resumeMark(){if(!mark)return;const b=mark;mark=null;start(b.id,'auto',b.t)}
+function locate(p){if(p!==pos){pos=p;consumed=false;if(!heldForQuestion&&(mode==='wait'||mode==='choice'))candidate()}}
+function status(i){return done.has(i)?'已完成':visited.has(i)?'未完成':'未听'}
+function button(action,label,cls=''){return '<button class="'+cls+'" data-act="'+action+'">'+label+'</button>'}
+const conversations = new Map();
+let topic = null;
+let capture = null;
+let heldForQuestion = false;
+
+function openTourPage(nextPage) {
+  if (page() === nextPage) return;
+  const depth = page() === 'p09' ? 1 : (history.state?.tourDepth ?? -1) + 1;
+  history.pushState({ tourDepth: depth }, '', '#' + nextPage);
+  renderTourPage();
+}
+
+function returnToTour() {
+  if (page() === 'p09') {
+    render();
+    return;
+  }
+  const depth = history.state?.tourDepth;
+  if (depth > 0) {
+    history.go(-depth);
+  } else {
+    history.replaceState(null, '', '#p09');
+    renderTourPage();
+  }
+}
+
+function openQuestion() {
+  topic = id;
+  openTourPage('p13');
+}
+
+function releaseQuestionHold() {
+  if (!heldForQuestion) return;
+  heldForQuestion = false;
+  if (mode === 'wait' || mode === 'choice') candidate();
+}
+
+function questionPlayer() {
+  const hasTrack = mode === 'auto' || mode === 'manual';
+  const playing = hasTrack && !paused && !heldForQuestion;
+  const playerMode = mode === 'manual' ? '手动播放' : mode === 'choice' ? '回听结束' : '自动导览';
+  const label = paused ? '已暂停' : heldForQuestion ? '因提问暂停' : hasTrack ? '正在讲解' : '等待讲解';
+  const track = hasTrack ? '<strong>' + names[id] + '</strong> <span id="chat-time" class="time">' + clock(t) + '</span>' : '';
+  let controls = '';
+  if (capture) {
+    controls = '<small>' + (capture === 'voice' ? '语音提问中' : '拍照提问中') + '</small>';
+  } else if (hasTrack || heldForQuestion) {
+    controls = button('chat-play', playing ? '暂停' : hasTrack ? '继续播放' : '继续导览');
+  }
+  return '<div class="chat-track"><small>' + playerMode + ' · ' + label + '</small><div>' + track + '</div></div>' + controls;
+}
+
+function updateQuestionPlayer() {
+  const element = document.getElementById('question-player');
+  if (element) element.innerHTML = questionPlayer();
+}
+
+function renderConversation() {
+  const list = document.getElementById('messages');
+  const messages = conversations.get(topic) || [];
+  list.replaceChildren();
+  if (!messages.length) {
+    const intro = document.createElement('p');
+    intro.className = 'chat-intro';
+    intro.textContent = '想了解「' + names[topic] + '」的什么？';
+    list.append(intro);
+  }
+  for (const { role, text } of messages) {
+    const bubble = document.createElement('p');
+    bubble.className = 'message ' + role;
+    bubble.textContent = text;
+    list.append(bubble);
+  }
+  list.scrollTop = list.scrollHeight;
+}
+
+function addQuestion(message) {
+  const questionTopic = topic;
+  const messages = conversations.get(questionTopic) || [];
+  const reply = messages.length && questionTopic === 1
+    ? '可以再对照一下坛面。以中央圆石为起点，周围的石板呈一圈圈排列。'
+    : copy[questionTopic];
+  const answer = { role: 'guide', text: '正在生成示例回答…' };
+  messages.push({ role: 'visitor', text: message }, answer);
+  conversations.set(questionTopic, messages);
+  renderConversation();
+  setTimeout(() => {
+    answer.text = '示例回答 · ' + reply;
+    if (page() === 'p13' && topic === questionTopic) renderConversation();
+  }, 800);
+}
+
+function renderQuestion() {
+  topic ??= id;
+  app.innerHTML = `
+    <section class="panel chat">
+      <nav class="chat-header" aria-label="讲解问答">
+        ${button('back', '返回讲解')}
+        <h1>关于${names[topic]}</h1>
+      </nav>
+      <div id="question-player" class="question-player">${questionPlayer()}</div>
+      <div id="messages" class="messages" role="log" aria-label="聊天记录"></div>
+      <div class="composer">
+        <div id="capture-panel" class="capture-panel" hidden></div>
+        <form id="question-form">
+          <input id="question-text" aria-label="文字问题" placeholder="输入你的问题" maxlength="300" required autocomplete="off">
+          <button type="submit" class="primary">发送</button>
+        </form>
+        <div class="between chat-tools">
+          <div>${button('voice', '语音提问')} ${button('photo', '拍照提问')}</div>
+          <small>模拟交互</small>
+        </div>
+      </div>
+    </section>`;
+  renderConversation();
+}
+
+function beginCapture(kind) {
+  capture = kind;
+  heldForQuestion = true;
+  updateQuestionPlayer();
+  const voice = kind === 'voice';
+  const panel = document.getElementById('capture-panel');
+  panel.hidden = false;
+  panel.innerHTML = '<p>' + (voice ? '模拟录音中' : '模拟拍照') + '</p>' +
+    button('send-capture', voice ? '结束并发送示例语音' : '发送示例照片') + ' ' +
+    button('cancel-capture', '取消');
+  for (const control of app.querySelectorAll('.composer form input, .composer form button, .chat-tools button')) {
+    control.disabled = true;
+  }
+  panel.querySelector('button').focus();
+}
+
+function endCapture(send) {
+  if (send) {
+    addQuestion(capture === 'voice'
+      ? '［示例语音］能再介绍一下这个景点吗？'
+      : '［示例照片］图里这个地方有什么讲究？');
+  }
+  capture = null;
+  const panel = document.getElementById('capture-panel');
+  panel.hidden = true;
+  for (const control of app.querySelectorAll('.composer form input, .composer form button, .chat-tools button')) {
+    control.disabled = false;
+  }
+  updateQuestionPlayer();
+  document.querySelector('#question-player button')?.focus();
+}
+
+app.addEventListener('submit', event => {
+  if (event.target.id !== 'question-form') return;
+  event.preventDefault();
+  const input = document.getElementById('question-text');
+  const message = input.value.trim();
+  if (!message || capture) return;
+  heldForQuestion = true;
+  updateQuestionPlayer();
+  addQuestion(message);
+  input.value = '';
+});
+
+function renderMap() {
+  const onRoute = pos === '圜丘' || pos === '皇穹宇';
+  const atStart = pos === '圜丘';
+  const noLocation = pos === '无可信位置';
+  const currentPlace = noLocation ? '位置待确认' : pos;
+  const next = atStart ? '皇穹宇' : pos === '皇穹宇' ? '已到示意路线末站' : '回到原路线后确认';
+  const marker = onRoute
+    ? '<circle class="map-you" cx="' + (atStart ? 78 : 284) + '" cy="' + (atStart ? 222 : 61) + '" r="8"/>'
+    : '';
+  const guidance = atStart
+    ? '到岔路口后，沿绿色主线前往皇穹宇。'
+    : pos === '皇穹宇' ? '皇穹宇是这条示意路线的末站。'
+      : '原路线仍显示在图上，当前位置暂无法标在该路线上。';
+  app.innerHTML = `
+    <section class="panel aux map-page">
+      ${button('back', '返回游览讲解', 'return')}
+      <h1>游览地图</h1>
+      <p class="muted">天坛中轴线 · 评审示意</p>
+      <div class="map-summary">
+        <div><span>当前位置</span><strong>${currentPlace}</strong></div>
+        <div><span>下一站</span><strong>${next}</strong></div>
+      </div>
+      <div class="map-diagram">
+        <svg viewBox="0 0 360 272" role="img" aria-labelledby="map-title">
+          <title id="map-title">示意路线从圜丘经岔路口通往皇穹宇</title>
+          <path class="map-ground" d="M18 29h101v55H18zM223 106h113v63H223zM149 197h189v53H149z"/>
+          <path class="map-branch" d="M142 154h179M142 154 72 92H22"/>
+          <path class="map-route" d="M78 222h64V154l64-93h78"/>
+          <circle class="map-stop" cx="78" cy="222" r="8"/>
+          <circle class="map-stop" cx="284" cy="61" r="8"/>
+          <circle class="map-junction" cx="142" cy="154" r="5"/>
+          ${marker}
+          <text x="78" y="251" text-anchor="middle">圜丘</text>
+          <text x="284" y="41" text-anchor="middle">皇穹宇</text>
+          <text x="105" y="175" text-anchor="end">岔路口</text>
+          <text x="254" y="143" text-anchor="middle" class="map-side-label">支路</text>
+        </svg>
+      </div>
+      <p class="map-guidance">${guidance}</p>
+      <p class="muted map-note">路线、岔路和位置均为模拟数据，仅用于原型评审。</p>
+      ${button('list', '从讲解列表选点')}
+    </section>`;
+}
+
+function render(){
+
+const p=page(),active=['auto','manual'].includes(mode),isReview=p==='review';
+if (p === 'p13') {
+  renderQuestion();
+  return;
+}
+if (p === 'map') {
+  renderMap();
+  return;
+}
+if (p === 'list') {
+  const rows = Object.entries(groups).map(([group, ids]) =>
+    '<h2>' + group + '</h2>' + ids.map(i =>
+      button('track' + i, names[i] + '<span class="tag">' + status(i) + ' · ' + clock(length[i]) + '</span>', 'item')
+    ).join('')
+  ).join('');
+  app.innerHTML = '<div class="panel aux">' +
+    button('back', '返回游览讲解', 'return') + '<h1>讲解列表</h1>' + rows + '</div>';
+  return;
+}
+if(isReview){reviewing=true;app.innerHTML='<div class="panel aux review"><h1>评审场景</h1><p>播放器采用静音时间轴，位置使用模拟读数。切换位置后，暂停或手动播放将保持原状态。</p><label>模拟最新可信位置　<select id="position">'+['圜丘','皇穹宇','九龙柏','无可信位置'].map(z=>'<option '+(pos===z?'selected':'')+'>'+z+'</option>').join('')+'</select></label><p>自动讲解中的跨围栏切换仍待确认，本草稿仅在交还播放权或等待时使用新的位置。</p>'+button('back','查看游客页面','primary')+' '+button('reset','重置示例')+(active?' '+button('nearend','预览最后 3 秒'):'')+'</div>';return}
+if(p==='adjust'){
+  app.innerHTML='<section class="panel aux">'+button('back','返回游览讲解')+'<h1>调整路线</h1><p>这里将进入路线调整对话。本轮仅预览入口。</p></section>';
+  return;
+}
+const routeIndex=['圜丘','皇穹宇'].indexOf(pos);
+const noLocation = pos === '无可信位置';
+const offerManualFallback = noLocation && !active;
+const place = noLocation ? '位置待确认' : pos;
+const routeStep = routeIndex >= 0 ? '第 ' + (routeIndex + 1) + ' / 2 站' : noLocation ? '' : '当前在路线外';
+const nextText = routeIndex === 0 ? '下一站 · 皇穹宇' : routeIndex === 1 ? '皇穹宇 · 本路线末站' : '原路线 · 圜丘至皇穹宇';
+const title = active || mode === 'choice' ? names[id] : offerManualFallback ? '暂未确认当前位置' : '等待下一段讲解';
+const subtitle = mode === 'choice' ? '可以续听原讲解或继续自动导览。'
+  : offerManualFallback ? '可以先手动选一段讲解。'
+  : '到达有效讲解点后将自动开始。';
+const routeMap='<button class="mini" data-act="map" aria-label="查看完整地图"><svg viewBox="0 0 400 78" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 24h110l50 42h92l66-55h105M60 85l88-92m77 89 84-90" class="roads"/><path d="M55 51h76l42-25h107l32 16h39" class="trail"/><circle cx="85" cy="51" r="5"/><circle cx="274" cy="26" r="5"/>'+(routeIndex>=0?'<circle class="locator" cx="'+(routeIndex===0?85:274)+'" cy="'+(routeIndex===0?51:26)+'" r="8"/>':'')+'</svg>'+(offerManualFallback&&mode!=='choice'?'':'<span class="where">'+icon('pin')+place+'</span>')+'<span class="maplink">查看全图</span></button>';
+const state=mode==='manual'?'手动播放':mode==='choice'?'回听结束':'自动导览';
+const primaryActions=active?'<div class="transport">'+button('rew','↶<small>退 15 秒</small>','skip')+'<button class="round" data-act="toggle" aria-label="'+(paused?'继续播放':'暂停')+'《'+names[id]+'》">'+icon(paused?'play':'pause')+'<small>'+(paused?'继续播放':'暂停')+'</small></button>'+button('fwd','↷<small>进 15 秒</small>','skip')+ratePicker()+'</div>':'';
+const secondary=[];
+if(mode==='auto'&&!paused)secondary.push(button('next',icon('next')+' 下一讲解'));
+if (mode === 'manual') secondary.push(button('recover', '恢复自动导览', 'restore'));
+if (mode === 'choice') secondary.push(button('recover', '继续自动导览', 'restore-primary'));
+if(mark&&['choice','wait','manual'].includes(mode))secondary.push(button('mark','续听《'+names[mark.id]+'》· '+clock(mark.t),'linkbtn'));
+app.innerHTML='<article class="tour"><div class="between routehead"><h1>天坛中轴线</h1><strong>'+routeStep+'</strong></div><div class="route-meter" aria-hidden="true"><span style="width:'+((routeIndex+1)*50)+'%"></span></div>'+routeMap+
+'<section class="listen"><div class="between"><span class="mode '+(mode==='manual'?'manual':'')+'">'+state+'</span>'+(active?'<small>'+(paused?'已暂停':'正在讲解')+'</small>':'')+'</div><h2>'+title+'</h2>'+
+(active?'<div id="cue-preview" class="cue-preview" data-cue="'+cueIndex()+'" aria-label="同步讲解稿">'+captionMarkup(cueIndex())+'</div><div class="between transcript-actions">'+button('transcript','展开讲解稿')+favoriteButton()+'</div>':'<p class="caption">'+subtitle+'</p>'+(offerManualFallback?button('list','手动选讲解','manual-fallback primary'):''))+'</section><section class="deck" aria-label="播放控制">'+(active?'<input class="slider" id="seek" aria-label="讲解进度" type="range" min="0" max="'+length[id]+'" value="'+t+'"><div class="between time"><span id="elapsed">'+clock(t)+'</span><span>'+clock(length[id])+'</span></div>':'')+
+primaryActions+'<div class="subactions">'+secondary.join('')+'</div></section><div class="destination">'+icon('pin')+'<strong>'+nextText+'</strong>'+(routeIndex===0&&!paused&&['auto','wait'].includes(mode)?'<small>到达后自动讲解</small>':'')+'</div><nav class="nav">'+(offerManualFallback?'':button('list',icon('list')+'讲解列表'))+button('ask','问讲解员','ask')+button('adjust','调整路线')+'</nav>'+
+(explored!==null?'<section class="panel explore"><small>深度探索 · 入口预留</small><strong>'+names[explored]+'还有哪些细节值得看？</strong></section>':'')+'<p class="foot">示意地图 · 静音讲稿演示'+(reviewing?'　'+button('review','评审场景','review-link'):'')+'</p></article>';
+}
+const transcriptLines = copy.map(text => text.match(/[^。！？]+[。！？]?/g) || [text]);
+transcriptLines[1] = [
+  ...transcriptLines[1],
+  '从中央向外看，石板的接缝像一圈圈展开的波纹。',
+  '再抬头看看周围的栏杆，它们沿着圆形坛面的边缘围合。',
+  '把目光拉远一点，就能看出石板、坛面和栏杆之间的层次。',
+  '看完坛面，可以沿原路线继续游览。'
+];
+
+// The example divides the time axis across the lines until cue times are available.
+function cueIndex() {
+  const count = transcriptLines[id].length;
+  return Math.min(count - 1, Math.floor(t / length[id] * count));
+}
+
+function captionMarkup(index) {
+  return transcriptLines[id]
+    .slice(Math.max(0, index - 1), index + 2)
+    .map((line, offset) => {
+      const isCurrent = Math.max(0, index - 1) + offset === index;
+      return '<p' + (isCurrent ? ' class="current" aria-current="true"' : '') + '>' + line + '</p>';
+    })
+    .join('');
+}
+
+function ratePicker() {
+  const options = [1, 1.25, 1.5, 2].map(value =>
+    '<option value="' + value + '"' + (value === speed ? ' selected' : '') + '>' +
+      (Number.isInteger(value) ? value.toFixed(1) : value) + '×</option>'
+  );
+  return '<select class="rate" id="playback-rate" aria-label="播放倍速">' + options.join('') + '</select>';
+}
+
+function favoriteButton() {
+  const saved = fav.has(id);
+  return '<button data-act="fav" class="favorite" aria-pressed="' + saved + '">' +
+    icon('heart') + ' ' + (saved ? '已收藏' : '收藏讲解') + '</button>';
+}
+
+function updateTranscriptControls() {
+  const dialog = document.getElementById('transcript-dialog');
+  if (!dialog?.open) return;
+  const hasTrack = mode === 'auto' || mode === 'manual';
+  const sameTrack = hasTrack && Number(dialog.dataset.track) === id;
+  const toggle = document.getElementById('transcript-play');
+  toggle.hidden = !hasTrack;
+  toggle.textContent = paused ? '继续播放' : '暂停讲解';
+  document.getElementById('transcript-locate').hidden = !sameTrack;
+  document.getElementById('transcript-position').textContent = sameTrack
+    ? (paused ? '已暂停 · ' : '正在讲解 · ') + clock(t)
+    : hasTrack ? '当前讲解 · ' + names[id] : '本段播放已结束';
+}
+
+function openTranscript() {
+  const dialog = document.getElementById('transcript-dialog');
+  const body = document.getElementById('transcript-body');
+  dialog.dataset.track = id;
+  document.getElementById('transcript-title').textContent = names[id] + ' · 完整讲解稿';
+  body.innerHTML = transcriptLines[id].map(line => '<p>' + line + '</p>').join('');
+  const jumpToCue = () => {
+    body.scrollTop = Math.max(0, body.children[cueIndex()].offsetTop - 14);
+  };
+  document.getElementById('transcript-locate').onclick = jumpToCue;
+  document.getElementById('transcript-play').onclick = () => {
+    paused = !paused;
+    render();
+    updateTranscriptControls();
+  };
+  dialog.showModal();
+  updateTranscriptControls();
+  jumpToCue();
+}
+
+function progress() {
+  const seek = document.getElementById('seek');
+  if (!seek) return;
+  seek.value = t;
+  document.getElementById('elapsed').textContent = clock(t);
+  const preview = document.getElementById('cue-preview');
+  const index = String(cueIndex());
+  if (preview.dataset.cue !== index) {
+    preview.dataset.cue = index;
+    preview.innerHTML = captionMarkup(Number(index));
+  }
+  updateTranscriptControls();
+}
+app.addEventListener('input',e=>{if(e.target.id==='seek'){t=+e.target.value;progress()}});
+app.addEventListener('change',e=>{if(e.target.id==='position'){locate(e.target.value);render()}if(e.target.id==='playback-rate')speed=Number(e.target.value)});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(!a)return;
+if (a === 'ask') return openQuestion();
+if (a === 'voice' || a === 'photo') return beginCapture(a);
+if (a === 'send-capture' || a === 'cancel-capture') return endCapture(a === 'send-capture');
+if (a === 'chat-play') {
+  const wasHeld = heldForQuestion;
+  releaseQuestionHold();
+  if (mode === 'auto' || mode === 'manual') paused = wasHeld ? false : !paused;
+  updateQuestionPlayer();
+  document.querySelector('#question-player button')?.focus();
+  return;
+}
+if (a === 'transcript') return openTranscript();
+if(a.startsWith('track'))return selectTrack(+a.slice(5));
+if (a === 'back') return returnToTour();
+if (['map','list','adjust','review'].includes(a)) return openTourPage(a);
+if(a==='toggle')paused=!paused;if(a==='next')advance(id);if(a==='recover')recover();if(a==='mark')resumeMark();if(a==='rew'||a==='fwd')t=Math.min(length[id],Math.max(0,t+(a==='rew'?-15:15)));if(a==='fav'){if(fav.has(id))fav.delete(id);else fav.add(id)}if(a==='nearend'){t=length[id]-3;return returnToTour()}if(a==='reset'){location.reload();return}render()});
+function renderTourPage() {
+  if (page() !== 'p13') {
+    capture = null;
+    releaseQuestionHold();
+    topic = null;
+  }
+  render();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', renderTourPage);
+function tick() {
+  if (paused || heldForQuestion || (mode !== 'auto' && mode !== 'manual')) return;
+  t += speed;
+  if (t >= length[id]) {
+    t = length[id];
+    finish();
+    if (page() === 'p13') updateQuestionPlayer();
+    else {
+      render();
+      updateTranscriptControls();
+    }
+  } else if (page() === 'p13') {
+    const time = document.getElementById('chat-time');
+    if (time) time.textContent = clock(t);
+  } else {
+    progress();
+  }
+}
+setInterval(tick, 1000);
+render();
+</script></html>
