@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="风物志三站导览原型：路线示意、到达进度和真实测试语音。">
+<title>风物志 · 天坛随行导览</title>
+<style>
+    :root{font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#292721;background:#f5efe3;--pine:#285b4b;--paper:#fffcf5;--cinnabar:#b5322c;--line:#d8cbb6}
+    *{box-sizing:border-box}
+    body{margin:0}
+    main{max-width:520px;margin:auto;padding:18px 16px 36px}
+    h1{margin:0;font:700 21px/1.2 Georgia,"Songti SC",SimSun,serif}
+    p{margin:0}
+    .help,dt,footer{color:#62594f}
+    .tour-topbar{padding:max(13px,env(safe-area-inset-top)) 16px 12px;background:var(--pine);color:var(--paper)}
+    .tour-topbar div{max-width:488px;margin:auto}
+    .tour-topbar p{font-size:.8rem;opacity:.8;margin-bottom:4px}
+    fieldset,section{margin:14px 0 0;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+    fieldset{padding:6px 12px 11px}
+    legend{padding:0 5px;font-weight:650}
+    label{display:block;cursor:pointer;padding:9px 4px}
+    label + label{border-top:1px solid #e9e0d2}
+    label span{display:block;padding-left:25px;font-size:.85rem;color:#62594f}
+    .test-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .test-options label{border:1px solid var(--line);border-radius:8px;padding:10px 8px}
+    .test-options label:has(input:checked){border-color:var(--pine);background:#edf2e9}
+    input{margin:0 7px 0 0;accent-color:var(--pine)}
+    .range{display:flex;align-items:center;gap:6px;border-top:1px solid #e9e0d2}
+    .range input{width:76px;margin-left:auto;border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:6px;color:inherit;font:inherit}
+    .mainline-player{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;padding:12px;background:var(--pine);color:var(--paper);border-radius:10px}
+    .mainline-copy{flex:1;min-width:90px}
+    .mainline-copy small{display:block;opacity:.8}
+    button{appearance:none;min-height:44px;border:1px solid var(--line);background:var(--paper);color:var(--pine);border-radius:8px;padding:8px 12px;font:inherit;font-weight:650;cursor:pointer}
+    #start{background:var(--cinnabar);color:white;border-color:var(--cinnabar)}
+    button:disabled{opacity:.5;cursor:default}
+    button:focus-visible,input:focus-visible{outline:3px solid #b46538;outline-offset:3px}
+    .summary{font-weight:700;color:var(--pine)}
+    .help{margin-top:3px;font-size:.875rem}
+    dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:10px 0 0;border-top:1px solid #e9e0d2}
+    dt{font-size:.79rem}
+    dd{margin:2px 0 0;font-size:1.1rem;font-weight:650;font-variant-numeric:tabular-nums}
+    #result{margin-top:12px;display:block}
+    .route-stops{margin:10px 0 0;padding:0;list-style:none}
+    .route-stops li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;padding:7px 8px;border-radius:8px}
+    .route-stops li[aria-current="step"]{background:#edf2e9}
+    .route-stops .number{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);color:var(--pine);font-size:.8rem;font-weight:700}
+    .route-stops strong,.route-stops small{display:block}
+    .route-stops small{color:#62594f}
+    footer{margin:14px 0 0;font-size:.8rem}
+    [hidden]{display:none!important}
+
+.brand{font:700 23px Georgia,"Songti SC",SimSun,serif;letter-spacing:3px}.edition{font-size:.75rem;opacity:.8}.tour-topbar div{display:flex;align-items:center;justify-content:space-between}.intro h1{font-size:25px;line-height:1.4}.eyebrow{font-size:.7rem;letter-spacing:2px;color:#7e806f;margin-bottom:5px}.intro{margin-bottom:14px}.map-card{padding:0;overflow:hidden;border-radius:16px}.map-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}.map-heading strong{font-size:1rem}.progress{font-size:.75rem;color:var(--pine);background:#edf0e6;border-radius:20px;padding:5px 9px;white-space:nowrap}#route-map{display:block;width:100%;height:auto;max-height:330px}.map-target{display:flex;justify-content:space-between;gap:8px;padding:13px 16px;background:var(--pine);color:#fff;font-size:.88rem}.map-target span+span{font-size:.8rem;opacity:.85}.map-caption{padding:9px 14px;font-size:.7rem;color:#73766b}.map-preview{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}.map-preview button{font-size:.8rem;flex:1}.audio-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.audio-title strong{font-size:.94rem}.audio-title span{font-size:.7rem;color:#777c6e}audio{width:100%;display:block;margin-top:12px}.audio-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.audio-actions button{font-size:.8rem;flex:1}.confirmation{font-size:.75rem;color:var(--pine);margin-top:9px}details{margin:14px 0 0;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}summary{cursor:pointer;font-size:.88rem;font-weight:650;color:var(--pine)}summary:focus-visible{outline:3px solid #b46538;outline-offset:3px}.demo-switch{margin-top:10px;padding:12px 10px;background:#eaf0e5;border-radius:12px;font-size:.86rem}.demo-switch small{display:block;padding-left:25px;margin-top:3px;color:#65705e;font-size:.75rem}#start{background:#f0e6ce;border-color:#f0e6ce;color:#285b4b}.route-stops small{font-size:.77rem}
+    #field-settings fieldset{margin-top:9px;padding:8px 10px}
+    #field-settings legend{font-size:.88rem;font-weight:650;color:var(--pine)}
+    .point-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .point-inputs label{min-width:0;display:grid;gap:4px;font-size:.8rem}
+    .point-inputs input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:6px;font:inherit}
+    .point-inputs input:disabled{opacity:.7}
+    #field-position{overflow-wrap:anywhere}
+</style>
+<script src="player.js" defer></script>
+<script src="app.js?v=9" defer></script>
+</head>
+<body>
+<header class="tour-topbar"><div><span class="brand">风物志</span><span class="edition">天坛随行导览 · 原型</span></div></header>
+<main>
+  <div class="intro"><p id="intro-kicker" class="eyebrow">跟着风物，慢慢走</p><h1 id="intro-title">一条路线，三段故事</h1><p id="intro-hint" class="help">到达一个点，留下一枚足迹。</p></div>
+  <section class="map-card" aria-label="游览路线示意">
+    <div class="map-heading"><strong id="map-title">天坛 · 中轴漫游</strong><span id="map-progress" class="progress">已到达 0 / 3</span></div>
+    <svg id="route-map" viewBox="0 0 348 320" role="img" aria-label="游览点位与到达进度"></svg>
+    <div class="map-target"><span id="map-next">下一站 · 祈年殿</span><span id="map-distance">等待开始</span></div>
+    <p id="walk-guidance" class="map-caption" style="font-size:.88rem;color:var(--pine)" hidden>从天心石朝北侧台阶望，近处那座一层屋檐的蓝瓦圆顶就是皇穹宇。从这一侧下台阶，沿中间的路去圆墙南边的院门。</p>
+    <p id="map-caption" class="map-caption">路线示意，不代表实际导航道路。</p>
+    <div id="map-preview" class="map-preview" hidden><button id="preview-arrive">模拟到达祈年殿</button></div>
+  </section>
+  <div class="mainline-player">
+    <div class="mainline-copy"><small>当前讲解</small><strong id="stop-name">祈年殿</strong></div>
+    <button id="start">开始导览</button><button id="anchor" hidden disabled>把这里设为测试点</button><button id="stop" hidden>结束</button>
+  </div>
+  <section aria-labelledby="status"><p id="status" class="summary" role="status">准备好，开始走一段</p><p id="hint" class="help">先试听声音；流程演示无需外出走动。</p></section>
+  <section aria-label="讲解播放器">
+    <div class="audio-title"><strong>听一段测试讲解</strong><span id="audio-edition">临时内容，非正式讲解</span></div>
+    <p id="audio-status" class="help" role="status">先点「试听声音」，确认手机可以听见。</p>
+    <audio id="narration" controls preload="auto" playsinline></audio>
+    <div class="audio-actions"><button id="audio-test">试听声音</button><button id="audio-retry" hidden>继续播放讲解</button><button id="audio-confirm">我听到了</button></div>
+    <p id="audio-confirmation" class="confirmation">声音尚未由你确认</p>
+  </section>
+  <details open><summary>体验方式与测试设置</summary>
+    <label class="demo-switch"><input id="demo-mode" type="checkbox" checked>流程演示 · 无需真实定位<small id="demo-hint">开始后模拟到达三站，真实播放测试语音。取消勾选可实地走测。</small></label>
+    <fieldset id="test-kind"><legend>路线长度</legend><div class="test-options"><label><input type="radio" name="kind" value="single">单点测试</label><label><input id="route-mode" type="radio" name="kind" value="route" checked>三站串联</label></div></fieldset>
+    <fieldset id="modes"><legend>选一个测试位置</legend>
+      <label id="nearby-option"><input type="radio" name="mode" value="nearby">在附近先试<span id="nearby-note">依次在三个位置设点</span></label>
+      <label><input type="radio" name="mode" value="temple" checked><b id="temple-label">在天坛试</b><span id="temple-note">祈年殿 → 丹陛桥 → 皇穹宇，使用暂定点</span></label>
+      <label class="range">触发半径 <input id="radius" type="number" min="15" max="120" step="1" value="40" inputmode="numeric" required>米</label>
+    </fieldset>
+    <p id="field-link" class="help"><a href="?mode=field">打开三景点实走测试</a></p>
+    <div id="field-settings" hidden></div>
+  </details>
+  <details id="field-readings"><summary>定位与触发记录</summary>
+    <p id="field-position" class="help" hidden>当前位置尚未获取</p>
+    <dl><div><dt>距下一站／终点</dt><dd id="distance">—</dd></div><div><dt>定位精度</dt><dd id="accuracy">—</dd></div><div><dt>本轮到达触发</dt><dd id="count">0</dd></div></dl>
+    <p id="location-updates" class="help">定位更新：0 次 · 等待开始</p><output id="result" hidden></output><ol id="route-stops" class="route-stops" aria-label="三站触发记录" hidden></ol>
+    <p class="help">到达触发、播放器运行和实际听到声音分别记录。灰色点位只表示已到达。</p>
+  </details>
+  <footer id="test-footer">实测版 8 · 路线示意与媒体播放<br>每站一轮只自动触发一次。实走定位在点「结束」后停止。路线图仅为流程示意。</footer>
+</main>
+</body>
+</html>

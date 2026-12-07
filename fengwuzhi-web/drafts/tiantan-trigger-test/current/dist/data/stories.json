@@ -1,0 +1,21 @@
+[
+  {
+    "contentId": "story-winter-solstice",
+    "name": "冬至祭天大典",
+    "audio": "8a5b4494e8a4df97c26dd8cc3bb51c60338b8fa5cb509505db5014c61ce7119c",
+    "fences": [
+      {
+        "id": "a724c6d9-756a-475d-9b15-39e28e09edb2",
+        "edgeId": "c9a3fe66-f031-41cd-837d-811c81da9167"
+      },
+      {
+        "id": "38c6cbbd-a22b-417b-9490-203a51089498",
+        "edgeId": "ca087c5a-e1f9-48e5-bfd8-ce6ac162f727"
+      },
+      {
+        "id": "0a5fc5d4-08b7-4547-a25c-dbc535a80cf7",
+        "edgeId": "d9e7a2a8-94b3-495e-b246-3674683e65b2"
+      }
+    ]
+  }
+]

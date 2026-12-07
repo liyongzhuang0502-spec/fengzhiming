@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>风物志 · 天坛自动讲解测试</title>
+<script>if(new URLSearchParams(location.search).has("mode")) location.replace("v8.html"+location.search+location.hash);</script>
+<link rel="stylesheet" href="guide.css?v=18"><script src="player.js?v=15" defer></script><script type="module" src="guide.js?v=18"></script><script src="seek.js" defer></script></head>
+<body><header class="tour-topbar"><div><span class="brand">风物志</span><span class="edition">天坛公园 · V16 离开引导实验 · 录音版</span></div></header><main>
+<div class="intro"><h1>天坛自动讲解测试</h1><p class="help">选择路线，确认讲解文件后开始。</p></div>
+<section id="listen" aria-label="直接试听"><strong>直接试听</strong><p class="help">点景点名称即可试听。</p>
+<div id="clip-list"><a href="media/POI/d4e5909f-3d9a-4107-8c34-84c5007cbfa6.mp3" data-clip="4a162b5f2a1d207439c020f0f6c94717d63e469f314467ffefae8ae5b242b565" aria-label="试听具服台">具服台</a>
+<a href="media/Segment/ec910b64-5116-4152-9e9c-793912ea8762.mp3" data-clip="8df9a21fa3568061ac57079fe86b672a4f2f96a757ba00fa8a93d2c14ec40c5d" aria-label="试听圜丘坛">圜丘坛</a>
+<a href="media/Segment/7d6cc68c-2825-4453-a8dc-5f9f6a6ab11d-v2.mp3" data-clip="877027d7e42d5f032022f2978a494e58846e3194b2ac03f0bdbb550b268aa4e2" aria-label="试听天心石">天心石</a>
+<a href="media/Segment/6886882f-04b2-4bf7-9d35-c1c971a2a034.mp3" data-clip="45b25f26cab1aab7ef110b66021671831ed7f14828829d4d038e8da8dacb5f00" aria-label="试听皇穹宇">皇穹宇</a>
+<a href="media/Segment/cca7737a-247d-4569-90bd-db9ecaeb7ee1.mp3" data-clip="222d47fe8aec02762dd7a7ce65a9a0355b1fc37c298d737a2c7896fb832c23c7" aria-label="试听皇穹宇东配殿">皇穹宇东配殿</a>
+<a href="media/Segment/98c34ae9-12f0-4b60-826d-4608ee576795.mp3" data-clip="d62e26b8c2a55c308a0389e7b61a892eb0c710cad5f8185806694d96cfee9413" aria-label="试听皇穹宇西配殿">皇穹宇西配殿</a>
+<a href="media/Segment/f5f4d2ce-8260-4e6c-8372-887d8cf21b1f.mp3" data-clip="d6685e0924446a731acafd4194c0f7b7a0d8f82ca1d61f6e809f727dd6bad7bf" aria-label="试听三音石">三音石</a>
+<a href="media/Segment/dccd2080-9936-4e76-9470-daf90bd7fe55.mp3" data-clip="28b0a300af465bd0c68859906ad55b63c13deabd26c0b61e3b13688234f8105e" aria-label="试听回音壁">回音壁</a>
+<a href="media/POI/349b0177-25ce-4cf6-813f-d5fc515f34b3.mp3" data-clip="5d22ba853de8efee0e238740450d19157a907a7f65ccb165835340f61f6f9e03" aria-label="试听九龙柏">九龙柏</a>
+<a href="media/Edge/c9a3fe66-f031-41cd-837d-811c81da9167.mp3" data-clip="8a5b4494e8a4df97c26dd8cc3bb51c60338b8fa5cb509505db5014c61ce7119c" aria-label="试听冬至祭天大典">冬至祭天大典</a>
+</div>
+<p id="listen-title">具服台</p><audio id="clip-player" controls preload="metadata" playsinline src="media/POI/d4e5909f-3d9a-4107-8c34-84c5007cbfa6.mp3"></audio>
+<p id="clip-status" class="help" role="status"></p><a id="open-clip" href="media/POI/d4e5909f-3d9a-4107-8c34-84c5007cbfa6.mp3" target="_blank" rel="noopener">单独打开这段 MP3</a></section>
+<script src="audition.js?v=11" defer></script>
+<section><label for="route"><strong>测试路线</strong></label><select id="route"></select><p class="help" id="sequence"></p></section>
+<section><strong>离开引导实验</strong><p id="config-label">实验围栏 · V16 r01</p><button id="restore-config" hidden>使用 V16 r01 实验围栏</button><label>播放方式<select id="experiment"><option value="off">关闭引导</option><option value="A">A · 播毕后一次说完</option><option value="B">B · 分两步播放</option><option value="C">C · 播毕且离栏后一次说完</option></select></label><p class="help">实验使用去程一。四段引导录音已接入。模拟和实走共用同一组录音。</p><p id="exp-status" aria-live="polite"></p><button id="line-end" hidden>模拟本句结束</button></section>
+<section class="map-card"><div class="map-heading"><strong id="leg"></strong><span class="progress" id="progress">已到达 0 / 4</span></div>
+<svg id="route-map" viewBox="0 0 360 300" role="img" aria-label="本路线的围栏、路线和当前位置"></svg><p class="map-caption">绿线是步行路线，实线框是到达围栏，虚线框是途中故事围栏。蓝点是手机位置，浅蓝圈是定位误差范围。</p><p class="map-caption gps-map-status" id="map-gps">开始实走后显示当前位置</p></section>
+<details id="materials"><summary id="binding-count">讲稿与音频绑定</summary><p class="help">逐项试听和核对讲稿后，保存勾选的匹配。两条去程和返程共用这份绑定。</p>
+<div id="matches"></div><button id="confirm">确认并保存勾选项</button>
+<details><summary>导入文件与迁移绑定</summary><label>更换工作台 JSON<input id="space-file" type="file" accept=".json"></label><label>添加 MP3 或 TXT（可多选）<input id="assets-file" type="file" accept=".mp3,.txt" multiple></label>
+<button id="export">导出测试包</button><label>导入测试包<input id="package" type="file" accept=".json"></label><p class="help">测试包可在本版本站点的另一台设备恢复已确认绑定和自选文件。</p></details></details>
+<section><label class="demo-switch"><input id="demo" type="checkbox">模拟到达（实走时关闭）</label>
+<aside id="binding-notice" hidden aria-live="polite">
+<strong id="binding-warning"></strong><p id="binding-hint" class="help"></p>
+<button id="quick-confirm" hidden></button> <button id="open-review">逐项核对</button>
+</aside>
+<div class="mainline-player"><div class="mainline-copy"><small>当前讲解</small><strong id="now">等待开始</strong></div><button id="start" disabled>开始导览</button><button id="end" hidden>结束</button></div>
+<p id="status" class="summary" role="status">正在读取围栏和素材…</p><div id="story-controls"></div><button id="simulate" hidden>模拟到达</button>
+<label id="demo-place" hidden>模拟当前位置<select id="places"></select><button id="move" type="button">更新位置</button></label>
+<audio id="narration" controls preload="metadata" playsinline></audio><p id="audio-status" class="help"></p><div class="actions"><button id="next-track" hidden>下一讲解</button><button id="resume-auto" hidden>恢复自动导览</button><button id="resume-track" hidden></button><button id="stop-audio" hidden>结束本次播放</button><button id="retry" hidden>重试本段</button><button id="heard" disabled>我听到了</button></div></section>
+<section><strong>路线节点与讲解</strong><div id="nodes"></div></section>
+<details><summary>定位与测试日志</summary><p id="gps" class="help">尚未定位</p><ol id="events"></ol></details>
+<footer><a href="v15.html">打开 V15 稳定版</a> · <a href="v8.html">打开第 8 版测试</a></footer></main></body></html>

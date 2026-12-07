@@ -1,0 +1,83 @@
+[
+  {
+    "id": "out-1",
+    "name": "去程一",
+    "nodes": [
+      {
+        "type": "poi",
+        "id": "d4e5909f-3d9a-4107-8c34-84c5007cbfa6"
+      },
+      {
+        "type": "zone",
+        "id": "e85f32aa-7d97-4db1-b611-041986a0222b"
+      },
+      {
+        "type": "zone",
+        "id": "2764739e-11b0-4e56-a745-5dc7555ee2a4"
+      },
+      {
+        "type": "poi",
+        "id": "349b0177-25ce-4cf6-813f-d5fc515f34b3"
+      }
+    ],
+    "edgeIds": [
+      "c2cfe707-7b02-4a91-a8b6-e121f93771e0",
+      "c9a3fe66-f031-41cd-837d-811c81da9167",
+      "af6700a4-3096-4e36-b721-761d8ea4c708"
+    ]
+  },
+  {
+    "id": "out-2",
+    "name": "去程二",
+    "nodes": [
+      {
+        "type": "poi",
+        "id": "d4e5909f-3d9a-4107-8c34-84c5007cbfa6"
+      },
+      {
+        "type": "zone",
+        "id": "e85f32aa-7d97-4db1-b611-041986a0222b"
+      },
+      {
+        "type": "zone",
+        "id": "2764739e-11b0-4e56-a745-5dc7555ee2a4"
+      },
+      {
+        "type": "poi",
+        "id": "349b0177-25ce-4cf6-813f-d5fc515f34b3"
+      }
+    ],
+    "edgeIds": [
+      "c2cfe707-7b02-4a91-a8b6-e121f93771e0",
+      "d9e7a2a8-94b3-495e-b246-3674683e65b2",
+      "af6700a4-3096-4e36-b721-761d8ea4c708"
+    ]
+  },
+  {
+    "id": "return",
+    "name": "返程",
+    "nodes": [
+      {
+        "type": "poi",
+        "id": "349b0177-25ce-4cf6-813f-d5fc515f34b3"
+      },
+      {
+        "type": "zone",
+        "id": "2764739e-11b0-4e56-a745-5dc7555ee2a4"
+      },
+      {
+        "type": "zone",
+        "id": "e85f32aa-7d97-4db1-b611-041986a0222b"
+      },
+      {
+        "type": "poi",
+        "id": "d4e5909f-3d9a-4107-8c34-84c5007cbfa6"
+      }
+    ],
+    "edgeIds": [
+      "5285d0a2-28d4-4254-afa2-a9784d2cd0b5",
+      "ca087c5a-e1f9-48e5-bfd8-ce6ac162f727",
+      "c30d1483-c50c-4c0b-9b4b-f3abb2bdae14"
+    ]
+  }
+]
